@@ -30,14 +30,14 @@ public class TinkrCli implements Runnable {
 
     private static final Logger log = LoggerFactory.getLogger(TinkrCli.class);
 
+    @Override
+    public void run() {
+        log.info("Welcome to Tinkr!");
+    }
+
     static void main(String[] args) {
         CommandLine commandLine = new CommandLine(new TinkrCli());
         int code = commandLine.execute(args);
         System.exit(code);
-    }
-
-    @Override
-    public void run() {
-        log.info("Welcome to Tinkr!");
     }
 }

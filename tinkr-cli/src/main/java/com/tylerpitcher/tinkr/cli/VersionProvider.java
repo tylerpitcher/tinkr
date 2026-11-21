@@ -21,7 +21,7 @@ class VersionProvider implements IVersionProvider {
 
     @Override
     public String[] getVersion() {
-        String version = TinkrCli.class.getPackage()
+        String version = VersionProvider.class.getPackage()
                 .getImplementationVersion();
 
         if (version == null || version.isBlank()) {
