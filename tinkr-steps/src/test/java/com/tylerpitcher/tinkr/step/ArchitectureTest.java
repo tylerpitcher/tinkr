@@ -22,6 +22,12 @@ import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.Priority;
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
 
+/**
+ * Architectural rules for the steps module.
+ *
+ * <p>These rules enforce design conventions, API visibility,
+ * and dependency constraints to maintain architectural consistency.</p>
+ */
 @AnalyzeClasses(packagesOf = ArchitectureTest.class)
 class ArchitectureTest {
 
