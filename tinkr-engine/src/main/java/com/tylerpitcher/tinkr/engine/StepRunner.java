@@ -19,6 +19,9 @@ import com.tylerpitcher.tinkr.engine.sdk.Step;
 
 public final class StepRunner {
 
+    private StepRunner() {
+    }
+
     public static <T> void run(Step<T> step, Object options) {
         Class<T> expectedOptions = step.optionsType();
 
