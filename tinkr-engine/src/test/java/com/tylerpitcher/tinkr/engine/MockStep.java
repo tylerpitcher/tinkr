@@ -59,5 +59,6 @@ class MockStep implements Step<MockStep.MockOptions> {
         assertSame(expected, receivedOptions);
     }
 
-    record MockOptions() {}
+    record MockOptions() {
+    }
 }

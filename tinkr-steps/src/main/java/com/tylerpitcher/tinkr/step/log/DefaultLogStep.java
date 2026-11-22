@@ -20,10 +20,10 @@ import org.slf4j.LoggerFactory;
 
 final class DefaultLogStep implements LogStep {
 
-    private static final Logger log = LoggerFactory.getLogger(DefaultLogStep.class);
+    private static final Logger LOG = LoggerFactory.getLogger(DefaultLogStep.class);
 
     @Override
     public void run(Options options) {
-        log.info("Msg: {}", options.message());
+        LOG.info("Msg: {}", options.message());
     }
 }

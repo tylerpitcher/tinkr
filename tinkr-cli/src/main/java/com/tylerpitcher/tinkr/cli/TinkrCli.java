@@ -28,11 +28,11 @@ import picocli.CommandLine.Command;
 )
 public class TinkrCli implements Runnable {
 
-    private static final Logger log = LoggerFactory.getLogger(TinkrCli.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TinkrCli.class);
 
     @Override
     public void run() {
-        log.info("Welcome to Tinkr!");
+        LOG.info("Welcome to Tinkr!");
     }
 
     static void main(String[] args) {
