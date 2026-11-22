@@ -15,7 +15,6 @@
  */
 package com.tylerpitcher.tinkr.step.log;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 
 public sealed interface LogStep extends Step<LogStep.Options>
@@ -28,7 +27,7 @@ public sealed interface LogStep extends Step<LogStep.Options>
 
     @Override
     default Class<Options> optionsType() {
-        return LogStep.Options.class;
+        return Options.class;
     }
 
     interface Options {
@@ -49,7 +48,7 @@ public sealed interface LogStep extends Step<LogStep.Options>
 
     }
 
-    static LogStep create(PackageManager packageManager) {
+    static LogStep create() {
         return new DefaultLogStep();
     }
 }

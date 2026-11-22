@@ -42,7 +42,7 @@ class LogStepTest {
         appender.start();
         logger.addAppender(appender);
 
-        step = LogStep.create(null);
+        step = LogStep.create();
     }
 
     @AfterEach
