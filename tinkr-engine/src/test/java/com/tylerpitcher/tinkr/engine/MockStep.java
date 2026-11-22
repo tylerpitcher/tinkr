@@ -26,14 +26,11 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  */
 class MockStep implements Step<MockStep.MockOptions> {
 
+    static final String IDENTITY = "mock";
+
     private MockOptions receivedOptions;
 
     private int executionCount;
-
-    @Override
-    public String identity() {
-        return "mock";
-    }
 
     @Override
     public Class<MockOptions> optionsType() {

@@ -72,12 +72,6 @@ class StepRunnerTest {
     @Test
     void shouldRejectNullOptionsType() {
         Step<MockStep.MockOptions> step = new Step<>() {
-
-            @Override
-            public String identity() {
-                return "invalid";
-            }
-
             @Override
             public Class<MockStep.MockOptions> optionsType() {
                 return null;

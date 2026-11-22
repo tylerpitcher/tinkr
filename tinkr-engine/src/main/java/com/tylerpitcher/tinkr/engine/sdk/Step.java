@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
-public interface Step<T> extends Identifiable, OptionsTypeProvider<T> {
+public interface Step<T> extends OptionsTypeProvider<T> {
 
     void run(T options);
 

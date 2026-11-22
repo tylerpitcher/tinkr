@@ -20,14 +20,15 @@ import com.tylerpitcher.tinkr.engine.sdk.Step;
 public sealed interface LogStep extends Step<LogStep.Options>
         permits DefaultLogStep {
 
-    @Override
-    default String identity() {
-        return "log";
-    }
+    String IDENTITY = "log";
 
     @Override
     default Class<Options> optionsType() {
         return Options.class;
+    }
+
+    static LogStep create() {
+        return new DefaultLogStep();
     }
 
     interface Options {
@@ -46,9 +47,5 @@ public sealed interface LogStep extends Step<LogStep.Options>
 
         Options build();
 
-    }
-
-    static LogStep create() {
-        return new DefaultLogStep();
     }
 }

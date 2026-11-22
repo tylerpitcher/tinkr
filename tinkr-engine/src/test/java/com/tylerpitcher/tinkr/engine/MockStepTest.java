@@ -26,13 +26,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class MockStepTest {
 
     @Test
-    void shouldExposeIdentity() {
-        MockStep step = new MockStep();
-
-        assertEquals("mock", step.identity());
-    }
-
-    @Test
     void shouldExposeOptionsType() {
         MockStep step = new MockStep();
 

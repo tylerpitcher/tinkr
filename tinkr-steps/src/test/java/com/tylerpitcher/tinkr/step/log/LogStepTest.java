@@ -60,11 +60,6 @@ class LogStepTest {
     }
 
     @Test
-    void identityShouldReturnLog() {
-        assertEquals("log", step.identity());
-    }
-
-    @Test
     void optionsTypeShouldReturnOptionsClass() {
         assertEquals(LogStep.Options.class, step.optionsType());
     }
