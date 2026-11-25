@@ -15,8 +15,22 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
+/**
+ * Defines a step within the Tinkr execution framework.
+ *
+ * <p>Implementations provide the execution logic and declare the options
+ * required to configure the step.</p>
+ *
+ * @param <T> the type of options required to execute the step
+ * @see OptionsTypeProvider
+ */
 public interface Step<T> extends OptionsTypeProvider<T> {
 
+    /**
+     * Runs the step using the supplied options.
+     *
+     * @param options the options used to configure the step
+     */
     void run(T options);
 
 }

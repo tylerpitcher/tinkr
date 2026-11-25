@@ -18,7 +18,7 @@
         <changelist>-SNAPSHOT</changelist>
 
         <jacoco.version>0.8.16</jacoco.version>
-        <jacoco.minimum.coverage>0.80</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.90</jacoco.minimum.coverage>
 
         <maven.compiler.release>25</maven.compiler.release>
         <picocli.version>4.7.7</picocli.version>
@@ -27,6 +27,7 @@
         <junit.version>5.14.2</junit.version>
         <mockito.version>5.23.0</mockito.version>
         <archunit.version>1.5.0</archunit.version>
+        <javadoc.version>3.12.0</javadoc.version>
     </properties>
 
     <modules>
@@ -135,6 +136,21 @@
                         <phase>validate</phase>
                         <goals>
                             <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.version}</version>
+                <executions>
+                    <execution>
+                        <id>aggregate-javadocs</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>aggregate</goal>
                         </goals>
                     </execution>
                 </executions>

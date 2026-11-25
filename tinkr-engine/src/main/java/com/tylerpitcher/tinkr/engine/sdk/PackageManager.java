@@ -15,9 +15,29 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
+/**
+ * Identifies the package manager used to manage project dependencies
+ * and artifacts within the Tinkr execution framework.
+ */
 public enum PackageManager {
+
+    /**
+     * Node Package Manager (npm).
+     */
     NPM,
+
+    /**
+     * Apache Maven.
+     */
     MAVEN,
+
+    /**
+     * Helm package manager for Kubernetes applications.
+     */
     HELM,
+
+    /**
+     * Indicates that no package manager is required.
+     */
     NONE;
 }

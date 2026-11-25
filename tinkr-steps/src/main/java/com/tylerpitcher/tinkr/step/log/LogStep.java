@@ -17,9 +17,19 @@ package com.tylerpitcher.tinkr.step.log;
 
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 
+/**
+ * Defines a step that writes a message to the application log.
+ *
+ * <p>Provides a factory method and options contract for configuring the log.</p>
+ *
+ * @see Step
+ */
 public sealed interface LogStep extends Step<LogStep.Options>
         permits DefaultLogStep {
 
+    /**
+     * The registered identity of the log step.
+     */
     String IDENTITY = "log";
 
     @Override
@@ -27,25 +37,55 @@ public sealed interface LogStep extends Step<LogStep.Options>
         return Options.class;
     }
 
+    /**
+     * Creates a new instance of the log step.
+     *
+     * @return a new log step
+     */
     static LogStep create() {
         return new DefaultLogStep();
     }
 
+    /**
+     * Defines the options required to run a log step.
+     */
     interface Options {
 
+        /**
+         * Returns the message to be written to the log.
+         *
+         * @return the log message
+         */
         String message();
 
+        /**
+         * Creates a builder for configuring log step options.
+         *
+         * @return a new options builder
+         */
         static OptionsBuilder builder() {
             return new DefaultOptionsBuilder();
         }
-
     }
 
+    /**
+     * Builds the options required to run a log step.
+     */
     interface OptionsBuilder {
 
+        /**
+         * Sets the message to be written to the log.
+         *
+         * @param msg the log message
+         * @return this builder
+         */
         OptionsBuilder withMessage(String msg);
 
+        /**
+         * Builds the configured log step options.
+         *
+         * @return the configured options
+         */
         Options build();
-
     }
 }

@@ -20,6 +20,12 @@ import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * npm-specific implementation of {@link CommandBuildStep}.
+ *
+ * <p>Constructs npm commands using the configured build options, including
+ * build profiles, package manager arguments, and publishing.</p>
+ */
 final class NpmBuildStep extends CommandBuildStep {
 
     private static final String BASE_SCRIPT_KEY = "tinkr-build";

@@ -15,8 +15,21 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
+/**
+ * Provides the options type associated with a Tinkr component.
+ *
+ * <p>Allows the framework to determine the expected options type at runtime,
+ * enabling type-aware configuration and execution.</p>
+ *
+ * @param <T> the type of options provided by the implementing component
+ */
 public interface OptionsTypeProvider<T> {
 
+    /**
+     * Returns the class representing the options type.
+     *
+     * @return the options class
+     */
     Class<T> optionsType();
 
 }

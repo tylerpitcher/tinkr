@@ -18,6 +18,11 @@ package com.tylerpitcher.tinkr.step.log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Default implementation of {@link LogStep}.
+ *
+ * <p>Writes the configured message to the application log using SLF4J.</p>
+ */
 final class DefaultLogStep implements LogStep {
 
     private static final Logger LOG = LoggerFactory.getLogger(DefaultLogStep.class);

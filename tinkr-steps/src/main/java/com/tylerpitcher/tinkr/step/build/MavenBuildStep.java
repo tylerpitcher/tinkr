@@ -18,6 +18,11 @@ package com.tylerpitcher.tinkr.step.build;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Maven-specific implementation of {@link CommandBuildStep}.
+ *
+ * <p>Constructs Maven commands based on the configured build options.</p>
+ */
 final class MavenBuildStep extends CommandBuildStep {
 
     @Override

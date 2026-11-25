@@ -156,6 +156,9 @@ class InMemoryStepRegistryTest {
         );
     }
 
+    /**
+     * Test implementation of {@link Step} with no run logic.
+     */
     private static class MockStep implements Step<Object> {
         @Override
         public Class<Object> optionsType() {

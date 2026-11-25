@@ -17,6 +17,12 @@ package com.tylerpitcher.tinkr.step.build;
 
 import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
 
+/**
+ * Composite implementation of {@link BuildStep} that delegates build operations
+ * to a package manager-specific step.
+ *
+ * <p>Resolves the appropriate build step based on the configured package manager.</p>
+ */
 final class CompositeBuildStep implements BuildStep {
 
     private final PackageManager packageManager;

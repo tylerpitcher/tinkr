@@ -15,6 +15,11 @@
  */
 package com.tylerpitcher.tinkr.step.log;
 
+/**
+ * Default implementation of {@link LogStep.OptionsBuilder}.
+ *
+ * <p>Builds {@link LogStep.Options} using the configured message.</p>
+ */
 final class DefaultOptionsBuilder implements LogStep.OptionsBuilder {
 
     private String msg;

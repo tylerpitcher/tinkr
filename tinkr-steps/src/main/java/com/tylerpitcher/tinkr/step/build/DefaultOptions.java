@@ -17,6 +17,14 @@ package com.tylerpitcher.tinkr.step.build;
 
 import java.util.List;
 
+/**
+ * Default implementation of {@link BuildStep.Options}.
+ *
+ * @param publish whether the build should publish its artifacts
+ * @param profiles the build profiles to activate
+ * @param propertyArgs the additional property arguments supplied to the build
+ * @param packageManagerArgs the additional arguments supplied to the package manager
+ */
 record DefaultOptions(boolean publish, List<String> profiles, List<String> propertyArgs,
                       List<String> packageManagerArgs) implements BuildStep.Options {
 

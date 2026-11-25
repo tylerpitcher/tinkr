@@ -26,6 +26,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * In-memory implementation of {@link ModifiableStepRegistry}.
+ *
+ * <p>Stores step providers in a map and resolves steps by their registered identity.</p>
+ */
 final class InMemoryStepRegistry implements ModifiableStepRegistry {
 
     private static final Logger LOG = LoggerFactory.getLogger(InMemoryStepRegistry.class);

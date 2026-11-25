@@ -15,5 +15,10 @@
  */
 package com.tylerpitcher.tinkr.step.log;
 
+/**
+ * Default implementation of {@link LogStep.Options}.
+ *
+ * @param message the message to be written to the application log
+ */
 record DefaultOptions(String message) implements LogStep.Options {
 }

@@ -17,6 +17,12 @@ package com.tylerpitcher.tinkr.cli;
 
 import picocli.CommandLine.IVersionProvider;
 
+/**
+ * Provides the implementation version of the Tinkr CLI for Picocli.
+ *
+ * <p>Falls back to {@code unknown} when the implementation version
+ * is unavailable.</p>
+ */
 class VersionProvider implements IVersionProvider {
 
     @Override

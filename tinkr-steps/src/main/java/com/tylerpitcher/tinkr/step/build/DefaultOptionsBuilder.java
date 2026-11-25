@@ -18,6 +18,12 @@ package com.tylerpitcher.tinkr.step.build;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Default implementation of {@link BuildStep.OptionsBuilder}.
+ *
+ * <p>Accumulates build configuration options and creates an immutable
+ * {@link BuildStep.Options} instance.</p>
+ */
 final class DefaultOptionsBuilder implements BuildStep.OptionsBuilder {
 
     private boolean publish = true;

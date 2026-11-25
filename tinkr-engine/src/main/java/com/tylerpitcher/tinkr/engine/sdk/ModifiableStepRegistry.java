@@ -15,12 +15,39 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
+/**
+ * A modifiable registry of steps within the Tinkr framework.
+ *
+ * <p>Extends {@link StepRegistry} with operations for registering and removing
+ * step providers.</p>
+ *
+ * @see StepRegistry
+ * @see StepProvider
+ */
 public interface ModifiableStepRegistry extends StepRegistry {
 
+    /**
+     * Registers a provider for the specified step identity.
+     *
+     * @param identity the identity under which the provider is registered
+     * @param provider the provider used to supply the step
+     * @return this registry
+     */
     ModifiableStepRegistry addProvider(String identity, StepProvider provider);
 
+    /**
+     * Removes the provider registered under the specified step identity.
+     *
+     * @param identity the identity of the provider to remove
+     * @return this registry
+     */
     ModifiableStepRegistry removeProvider(String identity);
 
+    /**
+     * Determines whether this registry contains any registered providers.
+     *
+     * @return {@code true} if the registry contains no providers; {@code false} otherwise
+     */
     boolean isEmpty();
 
 }

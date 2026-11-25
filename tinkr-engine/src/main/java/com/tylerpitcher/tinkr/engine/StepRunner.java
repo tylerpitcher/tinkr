@@ -17,11 +17,27 @@ package com.tylerpitcher.tinkr.engine;
 
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 
+/**
+ * Provides utility methods for running Tinkr steps.
+ *
+ * <p>Validates the options supplied to a step against its declared options
+ * type before invoking its run logic.</p>
+ */
 public final class StepRunner {
 
     private StepRunner() {
     }
 
+    /**
+     * Validates the supplied options and runs the specified step.
+     *
+     * @param <T> the type of options expected by the step
+     * @param step the step to execute
+     * @param options the options supplied to the step
+     * @throws IllegalStateException if the step declares a {@code null} options type
+     * @throws IllegalArgumentException if the options are {@code null} or do not
+     *         match the expected options type
+     */
     public static <T> void run(Step<T> step, Object options) {
         Class<T> expectedOptions = step.optionsType();
 

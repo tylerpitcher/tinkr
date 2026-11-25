@@ -20,6 +20,12 @@ import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
+/**
+ * Command-line entry point for the Tinkr automation framework.
+ *
+ * <p>Configures the root CLI command, provides standard help and version
+ * options, and delegates command-line processing to Picocli.</p>
+ */
 @Command(
     name = "tinkr",
     description = "An extensible CI/CD automation framework for building and shipping code.",

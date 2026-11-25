@@ -20,6 +20,13 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
+/**
+ * Base implementation of {@link BuildStep} for steps that construct
+ * package manager commands.
+ *
+ * <p>Provides shared command argument handling and delegates command
+ * construction to package manager-specific implementations.</p>
+ */
 abstract sealed class CommandBuildStep implements BuildStep
     permits MavenBuildStep, NpmBuildStep {
 

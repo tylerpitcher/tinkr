@@ -19,15 +19,35 @@ import com.tylerpitcher.tinkr.engine.sdk.ModifiableStepRegistry;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 import com.tylerpitcher.tinkr.step.log.LogStep;
 
+/**
+ * Provides factory methods for creating provided step registries within the Tinkr catalog.
+ *
+ * <p>Supports creating empty registries or registries pre-populated with
+ * built-in step providers.</p>
+ *
+ * @see ModifiableStepRegistry
+ */
 public final class CatalogRegistries {
 
     private CatalogRegistries() {
     }
 
+    /**
+     * Creates an empty, modifiable step registry.
+     *
+     * @return a new empty step registry
+     */
     public static ModifiableStepRegistry empty() {
         return new InMemoryStepRegistry();
     }
 
+    /**
+     * Creates a modifiable step registry populated with built-in step providers.
+     *
+     * @return a new step registry containing the providers for the built-in steps
+     * @see LogStep
+     * @see BuildStep
+     */
     public static ModifiableStepRegistry loaded() {
         return new InMemoryStepRegistry()
                 .addProvider(LogStep.IDENTITY, _ -> LogStep.create())
