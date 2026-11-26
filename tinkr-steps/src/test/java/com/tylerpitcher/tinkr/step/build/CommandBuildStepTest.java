@@ -15,17 +15,37 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
+import com.tylerpitcher.tinkr.step.ProcessRunner;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 /**
  * Unit tests for {@link CompositeBuildStep}.
  */
 class CommandBuildStepTest {
+
+    @Test
+    void shouldRunBuildCommand() {
+        AtomicBoolean commandBuilt = new AtomicBoolean();
+        AtomicBoolean processRunnerCreated = new AtomicBoolean();
+        ProcessRunner processRunner = mock(ProcessRunner.class);
+
+        CommandBuildStep step = new MockCommandBuildStep(commandBuilt, processRunnerCreated, processRunner);
+
+        step.run(BuildStep.Options.builder().build());
+
+        assertTrue(commandBuilt.get());
+        assertTrue(processRunnerCreated.get());
+        verify(processRunner).run("mock");
+    }
 
     @Test
     void shouldAddPackageManagerArgsToCommand() {

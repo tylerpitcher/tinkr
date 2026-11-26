@@ -15,6 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
+import com.tylerpitcher.tinkr.step.ProcessRunner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,14 +29,21 @@ import java.util.List;
  * construction to package manager-specific implementations.</p>
  */
 abstract sealed class CommandBuildStep implements BuildStep
-    permits MavenBuildStep, NpmBuildStep {
+    permits MavenBuildStep, NpmBuildStep, MockCommandBuildStep {
 
     protected final Logger log = LoggerFactory.getLogger(getClass().getName());
 
     public void run(Options options) {
-        // TODO: execute actual command
+        log.info("Building command from options");
         String command = buildCommand(options);
-        log.info(command);
+
+        log.info("Running command: {}", command);
+        ProcessRunner runner = createProcessRunner();
+        runner.run(command);
+    }
+
+    ProcessRunner createProcessRunner() {
+        return new ProcessRunner();
     }
 
     abstract String buildCommand(Options options);
