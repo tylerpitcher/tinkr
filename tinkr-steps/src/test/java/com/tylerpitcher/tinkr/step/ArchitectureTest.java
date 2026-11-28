@@ -21,6 +21,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.Priority;
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
+import com.tylerpitcher.tinkr.step.process.ProcessCommandStep;
 
 /**
  * Architectural rules for the steps module.
@@ -35,6 +36,7 @@ class ArchitectureTest {
     static final ArchRule PUBLIC_CLASSES_SHOULD_BE_PUBLIC_API =
             ArchRuleDefinition.priority(Priority.HIGH)
                     .classes().that().arePublic()
+                    .and().doNotHaveFullyQualifiedName(ProcessCommandStep.class.getName())
                     .should().beInterfaces()
                     .orShould().beAssignableTo(Throwable.class)
                     .orShould().haveModifier(JavaModifier.FINAL)

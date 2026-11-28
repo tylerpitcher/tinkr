@@ -15,18 +15,21 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
+import com.tylerpitcher.tinkr.step.process.ProcessCommandStep;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Maven-specific implementation of {@link CommandBuildStep}.
+ * Maven-specific implementation of {@link ProcessCommandStep}.
  *
  * <p>Constructs Maven commands based on the configured build options.</p>
  */
-final class MavenBuildStep extends CommandBuildStep {
+final class MavenBuildStep extends ProcessCommandStep<BuildStep.Options>
+        implements BuildStep {
 
     @Override
-    String buildCommand(Options options) {
+    protected String buildCommand(BuildStep.Options options) {
         List<String> command = new ArrayList<>(List.of("mvn",
                 options.publish() ? "deploy" : "verify"));
 

@@ -17,6 +17,7 @@ package com.tylerpitcher.tinkr.step.build;
 
 import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.step.process.PackageManagerOptions;
 
 import java.util.List;
 
@@ -30,7 +31,7 @@ import java.util.List;
  * @see PackageManager
  */
 public sealed interface BuildStep extends Step<BuildStep.Options>
-        permits CommandBuildStep, CompositeBuildStep {
+        permits CompositeBuildStep, MavenBuildStep, NpmBuildStep {
 
     /**
      * The registered identity of the build step.
@@ -55,7 +56,7 @@ public sealed interface BuildStep extends Step<BuildStep.Options>
     /**
      * Defines the options required to run a build step.
      */
-    interface Options {
+    interface Options extends PackageManagerOptions {
 
         /**
          * Indicates whether the build should publish its artifacts.
@@ -77,13 +78,6 @@ public sealed interface BuildStep extends Step<BuildStep.Options>
          * @return the property arguments
          */
         List<String> propertyArgs();
-
-        /**
-         * Returns the additional arguments supplied directly to the package manager.
-         *
-         * @return the package manager arguments
-         */
-        List<String> packageManagerArgs();
 
         /**
          * Creates a builder for configuring build step options.

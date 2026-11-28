@@ -16,22 +16,24 @@
 package com.tylerpitcher.tinkr.step.build;
 
 import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.step.process.ProcessCommandStep;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * npm-specific implementation of {@link CommandBuildStep}.
+ * npm-specific implementation of {@link ProcessCommandStep}.
  *
  * <p>Constructs npm commands using the configured build options, including
  * build profiles, package manager arguments, and publishing.</p>
  */
-final class NpmBuildStep extends CommandBuildStep {
+final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
+        implements BuildStep{
 
     private static final String BASE_SCRIPT_KEY = "tinkr-build";
 
     @Override
-    String buildCommand(Options options) {
+    protected String buildCommand(BuildStep.Options options) {
         List<String> profiles = options.profiles();
         if (profiles.size() > 1) {
             throw new IllegalArgumentException(
