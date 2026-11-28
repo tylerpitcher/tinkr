@@ -28,7 +28,7 @@ import java.util.List;
  * build profiles, package manager arguments, and publishing.</p>
  */
 final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
-        implements BuildStep{
+        implements BuildStep {
 
     private static final String BASE_SCRIPT_KEY = "tinkr-build";
 
