@@ -37,6 +37,10 @@ final class CompositeBuildStep implements BuildStep {
     }
 
     BuildStep resolveStep() {
+        if (packageManager == null) {
+            throw new UnsupportedOperationException("Cannot resolve build step without a package manager");
+        }
+
         return switch (packageManager) {
             case MAVEN -> new MavenBuildStep();
             case NPM -> new NpmBuildStep();

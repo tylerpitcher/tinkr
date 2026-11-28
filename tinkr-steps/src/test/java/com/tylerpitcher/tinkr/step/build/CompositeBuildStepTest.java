@@ -41,6 +41,16 @@ class CompositeBuildStepTest {
     }
 
     @Test
+    void shouldThrowExceptionForNullPackageManager() {
+        CompositeBuildStep composite = new CompositeBuildStep(null);
+
+        assertThrows(
+                UnsupportedOperationException.class,
+                composite::resolveStep
+        );
+    }
+
+    @Test
     void shouldThrowExceptionForUnsupportedPackageManager() {
         CompositeBuildStep composite = new CompositeBuildStep(PackageManager.NONE);
 
