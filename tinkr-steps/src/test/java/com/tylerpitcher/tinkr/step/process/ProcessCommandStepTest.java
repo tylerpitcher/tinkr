@@ -65,6 +65,6 @@ class ProcessCommandStepTest {
 
         step.run(options);
 
-        verify(processRunner).run("mock");
+        verify(processRunner).run(List.of("mock"));
     }
 }

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.step.process;
+package com.tylerpitcher.tinkr.step;
 
 import java.util.List;
 

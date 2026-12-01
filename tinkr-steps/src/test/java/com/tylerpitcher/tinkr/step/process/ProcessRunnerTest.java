@@ -17,6 +17,8 @@ package com.tylerpitcher.tinkr.step.process;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -29,14 +31,14 @@ class ProcessRunnerTest {
 
     @Test
     void shouldRunCommand() {
-        assertDoesNotThrow(() -> processRunner.run("echo hello"));
+        assertDoesNotThrow(() -> processRunner.run(List.of("echo", "hello")));
     }
 
     @Test
     void shouldThrowExceptionWhenCommandFails() {
         assertThrows(
                 IllegalStateException.class,
-                () -> processRunner.run("false")
+                () -> processRunner.run(List.of("false"))
         );
     }
 
@@ -44,7 +46,7 @@ class ProcessRunnerTest {
     void shouldThrowExceptionWhenCommandDoesNotExist() {
         assertThrows(
                 IllegalStateException.class,
-                () -> processRunner.run("nonexistent-command")
+                () -> processRunner.run(List.of("nonexistent-command"))
         );
     }
 }

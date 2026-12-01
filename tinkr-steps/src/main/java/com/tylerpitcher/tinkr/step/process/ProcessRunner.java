@@ -16,20 +16,16 @@
 package com.tylerpitcher.tinkr.step.process;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Runs external operating-system processes.
  */
 final class ProcessRunner {
 
-    /**
-     * Runs the specified command.
-     *
-     * @param command the command to run
-     */
-    void run(String command) {
+    void run(List<String> command) {
         try {
-            Process process = new ProcessBuilder(command.split(" "))
+            Process process = new ProcessBuilder(command)
                     .inheritIO()
                     .start();
 

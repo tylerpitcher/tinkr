@@ -36,7 +36,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                "npm run tinkr-build && npm run publish",
+                List.of("npm", "run", "tinkr-build", "&&", "npm", "run", "publish"),
                 step.buildCommand(options)
         );
     }
@@ -47,7 +47,10 @@ class NpmBuildStepTest {
                 false, List.of("dev"), List.of(), List.of()
         );
 
-        assertEquals("npm run tinkr-build:dev", step.buildCommand(options));
+        assertEquals(
+                List.of("npm", "run", "tinkr-build:dev"),
+                step.buildCommand(options)
+        );
     }
 
     @Test
@@ -57,7 +60,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                "npm run tinkr-build --silent --offline",
+                List.of("npm", "run", "tinkr-build", "--silent", "--offline"),
                 step.buildCommand(options)
         );
     }
@@ -69,7 +72,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                "npm run tinkr-build -- --skip-tests --production",
+                List.of("npm", "run", "tinkr-build", "--", "--skip-tests", "--production"),
                 step.buildCommand(options)
         );
     }
@@ -84,7 +87,11 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                "npm run tinkr-build:dev --silent -- --skip-tests --verbose && npm run publish",
+                List.of(
+                        "npm", "run", "tinkr-build:dev",
+                        "--silent", "--", "--skip-tests", "--verbose",
+                        "&&", "npm", "run", "publish"
+                ),
                 step.buildCommand(options)
         );
     }
@@ -96,7 +103,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                "npm run tinkr-build && npm run publish",
+                List.of("npm", "run", "tinkr-build", "&&", "npm", "run", "publish"),
                 step.buildCommand(options)
         );
     }
@@ -107,7 +114,10 @@ class NpmBuildStepTest {
                 false, List.of(), List.of(), List.of()
         );
 
-        assertEquals("npm run tinkr-build", step.buildCommand(options));
+        assertEquals(
+                List.of("npm", "run", "tinkr-build"),
+                step.buildCommand(options)
+        );
     }
 
     @Test
@@ -116,6 +126,7 @@ class NpmBuildStepTest {
                 false, List.of("dev", "prod"), List.of(), List.of()
         );
 
-        assertThrows(IllegalArgumentException.class, () -> step.buildCommand(options));
+        assertThrows(UnsupportedOperationException.class,
+                () -> step.buildCommand(options));
     }
 }

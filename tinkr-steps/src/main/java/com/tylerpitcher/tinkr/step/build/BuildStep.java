@@ -17,7 +17,7 @@ package com.tylerpitcher.tinkr.step.build;
 
 import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
-import com.tylerpitcher.tinkr.step.process.PackageManagerOptions;
+import com.tylerpitcher.tinkr.step.PackageManagerOptions;
 
 import java.util.List;
 

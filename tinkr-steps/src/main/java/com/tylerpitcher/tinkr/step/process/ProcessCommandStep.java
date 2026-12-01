@@ -16,6 +16,7 @@
 package com.tylerpitcher.tinkr.step.process;
 
 import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.step.PackageManagerOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,7 +43,7 @@ public abstract class ProcessCommandStep<T> implements Step<T> {
     @Override
     public final void run(T options) {
         log.info("Building command from options");
-        String command = buildCommand(options);
+        List<String> command = buildCommand(options);
 
         log.info("Running command: {}", command);
         ProcessRunner runner = createProcessRunner();
@@ -55,7 +56,7 @@ public abstract class ProcessCommandStep<T> implements Step<T> {
      * @param options the options used to construct the command
      * @return the command to execute
      */
-    protected abstract String buildCommand(T options);
+    protected abstract List<String> buildCommand(T options);
 
     /**
      * Adds additional package manager arguments to the command when supported

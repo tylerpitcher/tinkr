@@ -34,7 +34,7 @@ class MavenBuildStepTest {
                 true, List.of(), List.of(), List.of()
         );
 
-        assertEquals("mvn deploy", step.buildCommand(options));
+        assertEquals(List.of("mvn", "deploy"), step.buildCommand(options));
     }
 
     @Test
@@ -43,7 +43,7 @@ class MavenBuildStepTest {
                 false, List.of(), List.of(), List.of()
         );
 
-        assertEquals("mvn verify", step.buildCommand(options));
+        assertEquals(List.of("mvn", "verify"), step.buildCommand(options));
     }
 
     @Test
@@ -52,7 +52,7 @@ class MavenBuildStepTest {
                 true, List.of("dev", "production"), List.of(), List.of()
         );
 
-        assertEquals("mvn deploy -Pdev,production", step.buildCommand(options));
+        assertEquals(List.of("mvn", "deploy", "-Pdev,production"), step.buildCommand(options));
     }
 
     @Test
@@ -61,7 +61,10 @@ class MavenBuildStepTest {
                 true, List.of(), List.of("skipTests", "revision=1.0.0"), List.of()
         );
 
-        assertEquals("mvn deploy -DskipTests -Drevision=1.0.0", step.buildCommand(options));
+        assertEquals(
+                List.of("mvn", "deploy", "-DskipTests", "-Drevision=1.0.0"),
+                step.buildCommand(options)
+        );
     }
 
     @Test
@@ -70,7 +73,10 @@ class MavenBuildStepTest {
                 true, List.of(), List.of(), List.of("--batch-mode", "--offline")
         );
 
-        assertEquals("mvn deploy --batch-mode --offline", step.buildCommand(options));
+        assertEquals(
+                List.of("mvn", "deploy", "--batch-mode", "--offline"),
+                step.buildCommand(options)
+        );
     }
 
     @Test
@@ -83,7 +89,12 @@ class MavenBuildStepTest {
         );
 
         assertEquals(
-                "mvn deploy -Pdev,production -DskipTests -Drevision=1.0.0 --batch-mode",
+                List.of(
+                        "mvn", "deploy",
+                        "-Pdev,production",
+                        "-DskipTests", "-Drevision=1.0.0",
+                        "--batch-mode"
+                ),
                 step.buildCommand(options)
         );
     }

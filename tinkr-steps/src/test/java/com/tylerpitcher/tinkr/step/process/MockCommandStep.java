@@ -15,6 +15,8 @@
  */
 package com.tylerpitcher.tinkr.step.process;
 
+import com.tylerpitcher.tinkr.step.PackageManagerOptions;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,11 +37,11 @@ final class MockCommandStep extends ProcessCommandStep<MockCommandStep.Options> 
     }
 
     @Override
-    protected String buildCommand(Options options) {
+    protected List<String> buildCommand(Options options) {
         List<String> command = new ArrayList<>();
         command.add("mock");
         addPackageManagerArgs(command, options);
-        return String.join(" ", command);
+        return command;
     }
 
     @Override

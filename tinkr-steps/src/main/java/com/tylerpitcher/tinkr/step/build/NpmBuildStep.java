@@ -33,10 +33,10 @@ final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
     private static final String BASE_SCRIPT_KEY = "tinkr-build";
 
     @Override
-    protected String buildCommand(BuildStep.Options options) {
+    protected List<String> buildCommand(BuildStep.Options options) {
         List<String> profiles = options.profiles();
         if (profiles.size() > 1) {
-            throw new IllegalArgumentException(
+            throw new UnsupportedOperationException(
                     "Cannot support multiple build profiles for " + PackageManager.NPM);
         }
 
@@ -62,6 +62,6 @@ final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
             command.addAll(List.of("&&", "npm", "run", "publish"));
         }
 
-        return String.join(" ", command);
+        return command;
     }
 }

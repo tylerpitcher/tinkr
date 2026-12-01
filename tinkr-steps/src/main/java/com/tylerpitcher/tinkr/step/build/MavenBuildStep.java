@@ -29,7 +29,7 @@ final class MavenBuildStep extends ProcessCommandStep<BuildStep.Options>
         implements BuildStep {
 
     @Override
-    protected String buildCommand(BuildStep.Options options) {
+    protected List<String> buildCommand(BuildStep.Options options) {
         List<String> command = new ArrayList<>(List.of("mvn",
                 options.publish() ? "deploy" : "verify"));
 
@@ -47,6 +47,6 @@ final class MavenBuildStep extends ProcessCommandStep<BuildStep.Options>
 
         addPackageManagerArgs(command, options);
 
-        return String.join(" ", command);
+        return command;
     }
 }
