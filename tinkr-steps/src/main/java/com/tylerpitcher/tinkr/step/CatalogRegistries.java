@@ -18,6 +18,7 @@ package com.tylerpitcher.tinkr.step;
 import com.tylerpitcher.tinkr.engine.sdk.ModifiableStepRegistry;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 import com.tylerpitcher.tinkr.step.log.LogStep;
+import com.tylerpitcher.tinkr.step.version.VersionStep;
 
 /**
  * Provides factory methods for creating provided step registries within the Tinkr catalog.
@@ -26,6 +27,7 @@ import com.tylerpitcher.tinkr.step.log.LogStep;
  * built-in step providers.</p>
  *
  * @see ModifiableStepRegistry
+ * @see com.tylerpitcher.tinkr.engine.sdk.StepProvider
  */
 public final class CatalogRegistries {
 
@@ -51,6 +53,7 @@ public final class CatalogRegistries {
     public static ModifiableStepRegistry loaded() {
         return new InMemoryStepRegistry()
                 .addProvider(LogStep.IDENTITY, _ -> LogStep.create())
-                .addProvider(BuildStep.IDENTITY, BuildStep::create);
+                .addProvider(BuildStep.IDENTITY, BuildStep::create)
+                .addProvider(VersionStep.IDENTITY, VersionStep::create);
     }
 }
