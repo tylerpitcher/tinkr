@@ -16,7 +16,6 @@
 package com.tylerpitcher.tinkr.step;
 
 import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
-import com.tylerpitcher.tinkr.engine.sdk.ModifiableStepRegistry;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 import com.tylerpitcher.tinkr.step.log.LogStep;
 

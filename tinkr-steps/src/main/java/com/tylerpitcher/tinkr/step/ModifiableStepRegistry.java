@@ -13,7 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.step;
+
+import com.tylerpitcher.tinkr.engine.sdk.StepProvider;
+import com.tylerpitcher.tinkr.engine.sdk.StepRegistry;
 
 /**
  * A modifiable registry of steps within the Tinkr framework.
