@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * npm-specific implementation of {@link ProcessCommandStep}.
+ * npm-specific implementation of {@link BuildStep}.
  *
  * <p>Constructs npm commands using the configured build options, including
  * build profiles, package manager arguments, and publishing.</p>

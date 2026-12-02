@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Maven-specific implementation of {@link ProcessCommandStep}.
+ * Maven-specific implementation of {@link BuildStep}.
  *
  * <p>Constructs Maven commands based on the configured build options.</p>
  */
