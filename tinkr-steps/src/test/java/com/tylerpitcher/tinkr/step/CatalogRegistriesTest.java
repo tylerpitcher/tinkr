@@ -58,5 +58,10 @@ class CatalogRegistriesTest {
                 BuildStep.class,
                 registry.find(BuildStep.IDENTITY, PackageManager.MAVEN)
         );
+
+        assertInstanceOf(
+                BuildStep.class,
+                registry.find(BuildStep.IDENTITY, PackageManager.MAVEN)
+        );
     }
 }
