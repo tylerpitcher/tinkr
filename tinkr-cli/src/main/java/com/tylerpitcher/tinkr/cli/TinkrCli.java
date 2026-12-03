@@ -15,6 +15,7 @@
  */
 package com.tylerpitcher.tinkr.cli;
 
+import com.tylerpitcher.tinkr.cli.run.RunCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
@@ -30,7 +31,10 @@ import picocli.CommandLine.Command;
     name = "tinkr",
     description = "An extensible CI/CD automation framework for building and shipping code.",
     mixinStandardHelpOptions = true,
-    versionProvider = VersionProvider.class
+    versionProvider = TinkrCliVersionProvider.class,
+    subcommands = {
+        RunCommand.class
+    }
 )
 public class TinkrCli implements Runnable {
 

@@ -23,11 +23,11 @@ import picocli.CommandLine.IVersionProvider;
  * <p>Falls back to {@code unknown} when the implementation version
  * is unavailable.</p>
  */
-class VersionProvider implements IVersionProvider {
+public final class TinkrCliVersionProvider implements IVersionProvider {
 
     @Override
     public String[] getVersion() {
-        String version = VersionProvider.class.getPackage()
+        String version = TinkrCliVersionProvider.class.getPackage()
                 .getImplementationVersion();
 
         if (version == null || version.isBlank()) {
