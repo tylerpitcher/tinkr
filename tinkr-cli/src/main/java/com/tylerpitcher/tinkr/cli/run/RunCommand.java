@@ -16,6 +16,7 @@
 package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
+import com.tylerpitcher.tinkr.cli.run.version.VersionCommand;
 import com.tylerpitcher.tinkr.engine.sdk.StepRegistry;
 import com.tylerpitcher.tinkr.step.CatalogRegistries;
 import picocli.CommandLine;
@@ -29,11 +30,14 @@ import picocli.CommandLine.Spec;
         name = "run",
         description = "Run one or more Tinkr steps.",
         mixinStandardHelpOptions = true,
-        versionProvider = TinkrCliVersionProvider.class
+        versionProvider = TinkrCliVersionProvider.class,
+        subcommands = {
+            VersionCommand.class
+        }
 )
 public class RunCommand implements Runnable {
 
-    public static final StepRegistry REGISTRY = CatalogRegistries.loaded();
+    public final StepRegistry registry = CatalogRegistries.loaded();
 
     @Spec
     private CommandLine.Model.CommandSpec spec;
