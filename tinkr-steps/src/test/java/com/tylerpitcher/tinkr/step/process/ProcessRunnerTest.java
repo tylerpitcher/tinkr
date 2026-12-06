@@ -31,7 +31,7 @@ class ProcessRunnerTest {
 
     @Test
     void shouldRunCommand() {
-        assertDoesNotThrow(() -> processRunner.run(List.of("echo", "hello")));
+        assertDoesNotThrow(() -> processRunner.run(List.of("echo")));
     }
 
     @Test

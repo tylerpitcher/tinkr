@@ -25,6 +25,12 @@ import picocli.CommandLine.IVersionProvider;
  */
 public final class TinkrCliVersionProvider implements IVersionProvider {
 
+    /**
+     * Creates the Tinkr CLI version provider.
+     */
+    public TinkrCliVersionProvider() {
+    }
+
     @Override
     public String[] getVersion() {
         String version = TinkrCliVersionProvider.class.getPackage()

@@ -23,6 +23,9 @@ import picocli.CommandLine.Option;
  */
 public final class PackageManagerMixin {
 
+    /**
+     * Package manager used to execute project operations.
+     */
     @Option(
             names = {"-p", "--package-manager"},
             description = "Package manager of the project. Values: ${COMPLETION-CANDIDATES}",
@@ -30,4 +33,10 @@ public final class PackageManagerMixin {
             required = true
     )
     public PackageManager packageManager;
+
+    /**
+     * Creates the package manager options mixin.
+     */
+    public PackageManagerMixin() {
+    }
 }

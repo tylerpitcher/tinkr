@@ -33,7 +33,16 @@ import java.util.List;
  */
 public abstract class ProcessCommandStep<T> implements Step<T> {
 
+    /**
+     * Logger used for recording process command execution updates.
+     */
     protected final Logger log = LoggerFactory.getLogger(getClass().getName());
+
+    /**
+     * Creates a process command step.
+     */
+    protected ProcessCommandStep() {
+    }
 
     /**
      * Builds and executes the command using the supplied options.

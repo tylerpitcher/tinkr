@@ -42,6 +42,7 @@ public sealed interface VersionStep extends Step<VersionStep.Options>
     /**
      * Creates a version step.
      *
+     * @param packageManager the package manager used to run the version
      * @return a new version step
      */
     static VersionStep create(PackageManager packageManager) {

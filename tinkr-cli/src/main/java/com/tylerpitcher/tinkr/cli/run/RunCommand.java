@@ -37,10 +37,19 @@ import picocli.CommandLine.Spec;
 )
 public class RunCommand implements Runnable {
 
+    /**
+     * Registry containing the available Tinkr steps.
+     */
     public final StepRegistry registry = CatalogRegistries.loaded();
 
     @Spec
     private CommandLine.Model.CommandSpec spec;
+
+    /**
+     * Creates the parent command for running Tinkr steps.
+     */
+    public RunCommand() {
+    }
 
     @Override
     public void run() {

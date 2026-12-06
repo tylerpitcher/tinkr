@@ -45,6 +45,12 @@ public class VersionCommand implements Runnable {
     @Mixin
     private PackageManagerMixin packageManagerMixin;
 
+    /**
+     * Creates the command for running the version step.
+     */
+    public VersionCommand() {
+    }
+
     @Override
     public void run() {
         Step<?> step = parent.registry.find(VersionStep.IDENTITY, packageManagerMixin.packageManager);

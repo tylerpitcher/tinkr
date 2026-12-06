@@ -40,6 +40,12 @@ public class TinkrCli implements Runnable {
 
     private static final Logger LOG = LoggerFactory.getLogger(TinkrCli.class);
 
+    /**
+     * Creates the Tinkr CLI entry point.
+     */
+    public TinkrCli() {
+    }
+
     @Override
     public void run() {
         LOG.info("Welcome to Tinkr!");
