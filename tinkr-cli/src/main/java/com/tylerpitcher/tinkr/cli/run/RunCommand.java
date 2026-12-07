@@ -16,6 +16,7 @@
 package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
+import com.tylerpitcher.tinkr.cli.run.build.BuildCommand;
 import com.tylerpitcher.tinkr.cli.run.version.VersionCommand;
 import com.tylerpitcher.tinkr.engine.sdk.StepRegistry;
 import com.tylerpitcher.tinkr.step.CatalogRegistries;
@@ -32,6 +33,7 @@ import picocli.CommandLine.Spec;
         mixinStandardHelpOptions = true,
         versionProvider = TinkrCliVersionProvider.class,
         subcommands = {
+            BuildCommand.class,
             VersionCommand.class
         }
 )

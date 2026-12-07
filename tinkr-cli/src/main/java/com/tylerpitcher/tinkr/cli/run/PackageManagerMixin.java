@@ -27,7 +27,7 @@ public final class PackageManagerMixin {
      * Package manager used to execute project operations.
      */
     @Option(
-            names = {"-p", "--package-manager"},
+            names = {"-m", "--package-manager"},
             description = "Package manager of the project. Values: ${COMPLETION-CANDIDATES}",
             defaultValue = "NONE",
             required = true
