@@ -26,7 +26,7 @@ import java.util.List;
 final class BuildMixin implements BuildStep.Options {
 
     @Option(
-            names = {"-u", "--publish"},
+            names = {"-p", "--publish"},
             description = "Whether to publish the build artifacts.",
             defaultValue = "true"
     )
