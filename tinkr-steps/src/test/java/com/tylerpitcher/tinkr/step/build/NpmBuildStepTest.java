@@ -36,7 +36,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build", "&&", "npm", "run", "publish"),
+                List.of("npm", "run", "build", "&&", "npm", "run", "publish"),
                 step.buildCommand(options)
         );
     }
@@ -48,7 +48,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build:dev"),
+                List.of("npm", "run", "build:dev"),
                 step.buildCommand(options)
         );
     }
@@ -60,7 +60,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build", "--silent", "--offline"),
+                List.of("npm", "run", "build", "--silent", "--offline"),
                 step.buildCommand(options)
         );
     }
@@ -72,7 +72,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build", "--", "--skip-tests", "--production"),
+                List.of("npm", "run", "build", "--", "--skip-tests", "--production"),
                 step.buildCommand(options)
         );
     }
@@ -88,7 +88,7 @@ class NpmBuildStepTest {
 
         assertEquals(
                 List.of(
-                        "npm", "run", "tinkr-build:dev",
+                        "npm", "run", "build:dev",
                         "--silent", "--", "--skip-tests", "--verbose",
                         "&&", "npm", "run", "publish"
                 ),
@@ -103,7 +103,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build", "&&", "npm", "run", "publish"),
+                List.of("npm", "run", "build", "&&", "npm", "run", "publish"),
                 step.buildCommand(options)
         );
     }
@@ -115,7 +115,7 @@ class NpmBuildStepTest {
         );
 
         assertEquals(
-                List.of("npm", "run", "tinkr-build"),
+                List.of("npm", "run", "build"),
                 step.buildCommand(options)
         );
     }

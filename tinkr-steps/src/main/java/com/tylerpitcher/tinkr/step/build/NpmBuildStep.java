@@ -30,7 +30,7 @@ import java.util.List;
 final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
         implements BuildStep {
 
-    private static final String BASE_SCRIPT_KEY = "tinkr-build";
+    private static final String BASE_SCRIPT_KEY = "build";
 
     @Override
     protected List<String> buildCommand(BuildStep.Options options) {
