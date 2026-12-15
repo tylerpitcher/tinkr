@@ -26,14 +26,14 @@ import java.util.List;
 final class BuildMixin implements BuildStep.Options {
 
     @Option(
-            names = {"-p", "--publish"},
+            names = {"-u", "--publish"},
             description = "Whether to publish the build artifacts.",
             defaultValue = "true"
     )
     private boolean publish;
 
     @Option(
-            names = {"-r", "--profiles"},
+            names = {"-p", "--profiles"},
             description = "The build profiles to activate."
     )
     private List<String> profiles;
