@@ -8,15 +8,12 @@
 
     <groupId>com.tylerpitcher.tinkr</groupId>
     <artifactId>tinkr-parent</artifactId>
-    <version>${revision}${changelist}</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Tinkr Parent</name>
 
     <properties>
-        <revision>0.1.0</revision>
-        <changelist>-SNAPSHOT</changelist>
-
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
@@ -120,6 +117,14 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/tylerpitcher/tinkr</url>
+        </repository>
+    </distributionManagement>
 
     <build>
         <plugins>
