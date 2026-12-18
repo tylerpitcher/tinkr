@@ -17,7 +17,7 @@ package com.tylerpitcher.tinkr.cli.run.version;
 
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
-import com.tylerpitcher.tinkr.cli.run.PackageManagerMixin;
+import com.tylerpitcher.tinkr.cli.run.ProjectToolMixin;
 import com.tylerpitcher.tinkr.engine.StepRunner;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 import com.tylerpitcher.tinkr.step.version.VersionStep;
@@ -43,7 +43,7 @@ public class VersionCommand implements Runnable {
     private VersionMixin versionMixin;
 
     @Mixin
-    private PackageManagerMixin packageManagerMixin;
+    private ProjectToolMixin projectToolMixin;
 
     /**
      * Creates the command for running the version step.
@@ -53,7 +53,7 @@ public class VersionCommand implements Runnable {
 
     @Override
     public void run() {
-        Step<?> step = parent.registry.find(VersionStep.IDENTITY, packageManagerMixin.packageManager);
+        Step<?> step = parent.registry.find(VersionStep.IDENTITY, projectToolMixin.projectTool);
         StepRunner.run(step, versionMixin);
     }
 }

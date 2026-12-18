@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.version;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -28,20 +28,20 @@ class CompositeVersionStepTest {
 
     @Test
     void shouldResolveMavenVersionStep() {
-        CompositeVersionStep composite = new CompositeVersionStep(PackageManager.MAVEN);
+        CompositeVersionStep composite = new CompositeVersionStep(ProjectTool.MAVEN);
 
         assertInstanceOf(MavenVersionStep.class, composite.resolveStep());
     }
 
     @Test
     void shouldResolveNpmVersionStep() {
-        CompositeVersionStep composite = new CompositeVersionStep(PackageManager.NPM);
+        CompositeVersionStep composite = new CompositeVersionStep(ProjectTool.NPM);
 
         assertInstanceOf(NpmVersionStep.class, composite.resolveStep());
     }
 
     @Test
-    void shouldThrowExceptionForNullPackageManager() {
+    void shouldThrowExceptionForNullProjectTool() {
         CompositeVersionStep composite = new CompositeVersionStep(null);
 
         assertThrows(
@@ -51,8 +51,8 @@ class CompositeVersionStepTest {
     }
 
     @Test
-    void shouldThrowExceptionForUnsupportedPackageManager() {
-        CompositeVersionStep composite = new CompositeVersionStep(PackageManager.NONE);
+    void shouldThrowExceptionForUnsupportedProjectTool() {
+        CompositeVersionStep composite = new CompositeVersionStep(ProjectTool.NONE);
 
         assertThrows(
                 UnsupportedOperationException.class,

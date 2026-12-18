@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -28,20 +28,20 @@ class CompositeBuildStepTest {
 
     @Test
     void shouldResolveMavenBuildStep() {
-        CompositeBuildStep composite = new CompositeBuildStep(PackageManager.MAVEN);
+        CompositeBuildStep composite = new CompositeBuildStep(ProjectTool.MAVEN);
 
         assertInstanceOf(MavenBuildStep.class, composite.resolveStep());
     }
 
     @Test
     void shouldResolveNpmBuildStep() {
-        CompositeBuildStep composite = new CompositeBuildStep(PackageManager.NPM);
+        CompositeBuildStep composite = new CompositeBuildStep(ProjectTool.NPM);
 
         assertInstanceOf(NpmBuildStep.class, composite.resolveStep());
     }
 
     @Test
-    void shouldThrowExceptionForNullPackageManager() {
+    void shouldThrowExceptionForNullProjectTool() {
         CompositeBuildStep composite = new CompositeBuildStep(null);
 
         assertThrows(
@@ -51,8 +51,8 @@ class CompositeBuildStepTest {
     }
 
     @Test
-    void shouldThrowExceptionForUnsupportedPackageManager() {
-        CompositeBuildStep composite = new CompositeBuildStep(PackageManager.NONE);
+    void shouldThrowExceptionForUnsupportedProjectTool() {
+        CompositeBuildStep composite = new CompositeBuildStep(ProjectTool.NONE);
 
         assertThrows(
                 UnsupportedOperationException.class,

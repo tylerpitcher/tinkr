@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.process;
 
-import com.tylerpitcher.tinkr.step.PackageManagerOptions;
+import com.tylerpitcher.tinkr.step.ProjectToolOptions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +40,7 @@ final class MockCommandStep extends ProcessCommandStep<MockCommandStep.Options> 
     protected List<String> buildCommand(Options options) {
         List<String> command = new ArrayList<>();
         command.add("mock");
-        addPackageManagerArgs(command, options);
+        addProjectToolArgs(command, options);
         return command;
     }
 
@@ -52,8 +52,8 @@ final class MockCommandStep extends ProcessCommandStep<MockCommandStep.Options> 
     /**
      * Options for configuring the mock command step.
      *
-     * @param packageManagerArgs additional package manager arguments
+     * @param projectToolArgs additional project tool arguments
      */
-    record Options(List<String> packageManagerArgs) implements PackageManagerOptions {
+    record Options(List<String> projectToolArgs) implements ProjectToolOptions {
     }
 }

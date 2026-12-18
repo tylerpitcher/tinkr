@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import com.tylerpitcher.tinkr.step.process.ProcessCommandStep;
 
 import java.util.ArrayList;
@@ -25,7 +25,7 @@ import java.util.List;
  * npm-specific implementation of {@link BuildStep}.
  *
  * <p>Constructs npm commands using the configured build options, including
- * build profiles, package manager arguments, and publishing.</p>
+ * build profiles, project tool arguments, and publishing.</p>
  */
 final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
         implements BuildStep {
@@ -37,7 +37,7 @@ final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
         List<String> profiles = options.profiles();
         if (profiles.size() > 1) {
             throw new UnsupportedOperationException(
-                    "Cannot support multiple build profiles for " + PackageManager.NPM);
+                    "Cannot support multiple build profiles for " + ProjectTool.NPM);
         }
 
         List<String> command = new ArrayList<>(List.of(
@@ -48,7 +48,7 @@ final class NpmBuildStep extends ProcessCommandStep<BuildStep.Options>
                         : BASE_SCRIPT_KEY + ":" + profiles.getFirst()
         ));
 
-        addPackageManagerArgs(command, options);
+        addProjectToolArgs(command, options);
 
         List<String> propertyArgs = options.propertyArgs();
         if (propertyArgs != null && !propertyArgs.isEmpty()) {

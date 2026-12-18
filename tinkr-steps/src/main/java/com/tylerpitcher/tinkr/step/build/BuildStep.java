@@ -15,20 +15,20 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
-import com.tylerpitcher.tinkr.step.PackageManagerOptions;
+import com.tylerpitcher.tinkr.step.ProjectToolOptions;
 
 import java.util.List;
 
 /**
- * Defines a step that runs a project build using a supported package manager.
+ * Defines a step that runs a project build using a supported tool.
  *
  * <p>Provides a factory method and options contract for configuring build
- * operations, including publishing, profiles, and package manager arguments.</p>
+ * operations, including publishing, profiles, and tool arguments.</p>
  *
  * @see Step
- * @see PackageManager
+ * @see ProjectTool
  */
 public sealed interface BuildStep extends Step<BuildStep.Options>
         permits CompositeBuildStep, MavenBuildStep, NpmBuildStep {
@@ -44,19 +44,19 @@ public sealed interface BuildStep extends Step<BuildStep.Options>
     }
 
     /**
-     * Creates a build step for the specified package manager.
+     * Creates a build step for the specified project tool.
      *
-     * @param packageManager the package manager used to run the build
+     * @param projectTool the project tool used to run the build
      * @return a new build step
      */
-    static BuildStep create(PackageManager packageManager) {
-        return new CompositeBuildStep(packageManager);
+    static BuildStep create(ProjectTool projectTool) {
+        return new CompositeBuildStep(projectTool);
     }
 
     /**
      * Defines the options required to run a build step.
      */
-    interface Options extends PackageManagerOptions {
+    interface Options extends ProjectToolOptions {
 
         /**
          * Indicates whether the build should publish its artifacts.
@@ -119,12 +119,12 @@ public sealed interface BuildStep extends Step<BuildStep.Options>
         OptionsBuilder withPropertyArgs(List<String> propertyArgs);
 
         /**
-         * Sets the additional arguments supplied directly to the package manager.
+         * Sets the additional arguments supplied directly to the project tool.
          *
-         * @param packageManagerArgs the package manager arguments
+         * @param projectToolArgs the project tool arguments
          * @return this builder
          */
-        OptionsBuilder withPackageManagerArgs(List<String> packageManagerArgs);
+        OptionsBuilder withProjectToolArgs(List<String> projectToolArgs);
 
         /**
          * Builds the configured build step options.

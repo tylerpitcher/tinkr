@@ -15,20 +15,20 @@
  */
 package com.tylerpitcher.tinkr.step.version;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 
 /**
  * Composite implementation of {@link VersionStep} that delegates version operations
- * to a package manager-specific step.
+ * to a project tool-specific step.
  *
- * <p>Resolves the appropriate version step based on the configured package manager.</p>
+ * <p>Resolves the appropriate version step based on the configured project tool.</p>
  */
 final class CompositeVersionStep implements VersionStep {
 
-    private final PackageManager packageManager;
+    private final ProjectTool projectTool;
 
-    CompositeVersionStep(PackageManager packageManager) {
-        this.packageManager = packageManager;
+    CompositeVersionStep(ProjectTool projectTool) {
+        this.projectTool = projectTool;
     }
 
     @Override
@@ -37,14 +37,14 @@ final class CompositeVersionStep implements VersionStep {
     }
 
     VersionStep resolveStep() {
-        if (packageManager == null) {
-            throw new UnsupportedOperationException("Cannot resolve build step without a package manager");
+        if (projectTool == null) {
+            throw new UnsupportedOperationException("Cannot resolve build step without a project tool");
         }
 
-        return switch (packageManager) {
+        return switch (projectTool) {
             case MAVEN -> new MavenVersionStep();
             case NPM -> new NpmVersionStep();
-            default -> throw new UnsupportedOperationException(packageManager + " is not supported");
+            default -> throw new UnsupportedOperationException(projectTool + " is not supported");
         };
     }
 }

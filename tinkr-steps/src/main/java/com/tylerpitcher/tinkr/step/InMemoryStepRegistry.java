@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 import com.tylerpitcher.tinkr.engine.sdk.StepProvider;
 import org.slf4j.Logger;
@@ -37,10 +37,10 @@ final class InMemoryStepRegistry implements ModifiableStepRegistry {
     private final Map<String, StepProvider> providers = new HashMap<>();
 
     @Override
-    public Step<?> find(String identity, PackageManager packageManager) {
+    public Step<?> find(String identity, ProjectTool projectTool) {
         return Optional.ofNullable(providers.get(identity))
                 .orElseThrow(() -> new IllegalArgumentException("Unknown step identity of " + identity))
-                .supply(packageManager);
+                .supply(projectTool);
     }
 
     @Override

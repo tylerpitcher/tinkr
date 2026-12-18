@@ -15,19 +15,29 @@
  */
 package com.tylerpitcher.tinkr.engine.sdk;
 
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
-
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-
 /**
- * Unit tests for {@link PackageManager}.
+ * Identifies the project tool used to manage dependencies
+ * and artifacts within the Tinkr execution framework.
  */
-class PackageManagerTest {
+public enum ProjectTool {
 
-    @ParameterizedTest
-    @ValueSource(strings = {"NPM", "MAVEN", "HELM", "NONE"})
-    void shouldResolvePackageManagerByName(String name) {
-        assertDoesNotThrow(() -> PackageManager.valueOf(name));
-    }
+    /**
+     * Apache Maven.
+     */
+    MAVEN,
+
+    /**
+     * Helm package manager for Kubernetes applications.
+     */
+    HELM,
+
+    /**
+     * Node Package Manager (npm).
+     */
+    NPM,
+
+    /**
+     * Indicates that no project tool is required.
+     */
+    NONE;
 }

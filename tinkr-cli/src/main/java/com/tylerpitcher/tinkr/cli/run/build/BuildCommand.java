@@ -17,7 +17,7 @@ package com.tylerpitcher.tinkr.cli.run.build;
 
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
-import com.tylerpitcher.tinkr.cli.run.PackageManagerMixin;
+import com.tylerpitcher.tinkr.cli.run.ProjectToolMixin;
 import com.tylerpitcher.tinkr.engine.StepRunner;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
@@ -44,7 +44,7 @@ public class BuildCommand implements Runnable {
     private BuildMixin buildMixin;
 
     @Mixin
-    private PackageManagerMixin packageManagerMixin;
+    private ProjectToolMixin projectToolMixin;
 
     /**
      * Creates the command for running the build step.
@@ -54,7 +54,7 @@ public class BuildCommand implements Runnable {
 
     @Override
     public void run() {
-        Step<?> step = parent.registry.find(BuildStep.IDENTITY, packageManagerMixin.packageManager);
+        Step<?> step = parent.registry.find(BuildStep.IDENTITY, projectToolMixin.projectTool);
         StepRunner.run(step, buildMixin);
     }
 }

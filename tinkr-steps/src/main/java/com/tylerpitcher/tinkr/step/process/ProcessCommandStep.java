@@ -16,7 +16,7 @@
 package com.tylerpitcher.tinkr.step.process;
 
 import com.tylerpitcher.tinkr.engine.sdk.Step;
-import com.tylerpitcher.tinkr.step.PackageManagerOptions;
+import com.tylerpitcher.tinkr.step.ProjectToolOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -68,18 +68,18 @@ public abstract class ProcessCommandStep<T> implements Step<T> {
     protected abstract List<String> buildCommand(T options);
 
     /**
-     * Adds additional package manager arguments to the command when supported
+     * Adds additional project tool arguments to the command when supported
      * by the supplied options.
      *
-     * <p>Options that do not implement {@link PackageManagerOptions}, or provide
+     * <p>Options that do not implement {@link ProjectToolOptions}, or provide
      * no additional arguments, are ignored.</p>
      *
      * @param command the command arguments to append to
-     * @param options the options containing additional package manager arguments
+     * @param options the options containing additional project tool arguments
      */
-    protected final void addPackageManagerArgs(List<String> command, T options) {
-        if (options instanceof PackageManagerOptions pmOptions) {
-            List<String> args = pmOptions.packageManagerArgs();
+    protected final void addProjectToolArgs(List<String> command, T options) {
+        if (options instanceof ProjectToolOptions tOptions) {
+            List<String> args = tOptions.projectToolArgs();
             if (args != null && !args.isEmpty()) {
                 command.addAll(args);
             }

@@ -32,19 +32,19 @@ class DefaultOptionsTest {
     void constructorShouldDefensivelyCopyLists() {
         List<String> profiles = new ArrayList<>(List.of("dev"));
         List<String> propertyArgs = new ArrayList<>(List.of("-DskipTests"));
-        List<String> packageManagerArgs = new ArrayList<>(List.of("--offline"));
+        List<String> projectToolArgs = new ArrayList<>(List.of("--offline"));
 
         DefaultOptions options = new DefaultOptions(
-                true, profiles, propertyArgs, packageManagerArgs
+                true, profiles, propertyArgs, projectToolArgs
         );
 
         profiles.add("production");
         propertyArgs.add("-Drevision=1.0.0");
-        packageManagerArgs.add("--batch-mode");
+        projectToolArgs.add("--batch-mode");
 
         assertEquals(List.of("dev"), options.profiles());
         assertEquals(List.of("-DskipTests"), options.propertyArgs());
-        assertEquals(List.of("--offline"), options.packageManagerArgs());
+        assertEquals(List.of("--offline"), options.projectToolArgs());
     }
 
     @Test
@@ -66,7 +66,7 @@ class DefaultOptionsTest {
         );
         assertThrows(
                 UnsupportedOperationException.class,
-                () -> options.packageManagerArgs().add("--batch-mode")
+                () -> options.projectToolArgs().add("--batch-mode")
         );
     }
 }

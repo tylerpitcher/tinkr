@@ -39,7 +39,7 @@ class DefaultOptionsBuilderTest {
         assertTrue(options.publish());
         assertEquals(List.of(), options.profiles());
         assertEquals(List.of(), options.propertyArgs());
-        assertEquals(List.of(), options.packageManagerArgs());
+        assertEquals(List.of(), options.projectToolArgs());
     }
 
     @Test
@@ -128,39 +128,39 @@ class DefaultOptionsBuilderTest {
     }
 
     @Test
-    void buildShouldUseConfiguredPackageManagerArgs() {
-        List<String> packageManagerArgs = List.of(
+    void buildShouldUseConfiguredProjectToolArgs() {
+        List<String> projectToolArgs = List.of(
                 "--no-transfer-progress",
                 "--batch-mode"
         );
 
         BuildStep.Options options = BuildStep.Options.builder()
-                .withPackageManagerArgs(packageManagerArgs)
+                .withProjectToolArgs(projectToolArgs)
                 .build();
 
-        assertEquals(packageManagerArgs, options.packageManagerArgs());
+        assertEquals(projectToolArgs, options.projectToolArgs());
     }
 
     @Test
-    void withPackageManagerArgsShouldAccumulateValues() {
+    void withProjectToolArgsShouldAccumulateValues() {
         BuildStep.Options options = BuildStep.Options.builder()
-                .withPackageManagerArgs(List.of("--batch-mode"))
-                .withPackageManagerArgs(List.of("--offline"))
+                .withProjectToolArgs(List.of("--batch-mode"))
+                .withProjectToolArgs(List.of("--offline"))
                 .build();
 
         assertEquals(
                 List.of("--batch-mode", "--offline"),
-                options.packageManagerArgs()
+                options.projectToolArgs()
         );
     }
 
     @Test
-    void withPackageManagerArgsShouldIgnoreNullValues() {
+    void withProjectToolArgsShouldIgnoreNullValues() {
         BuildStep.Options options = BuildStep.Options.builder()
-                .withPackageManagerArgs(null)
+                .withProjectToolArgs(null)
                 .build();
 
-        assertEquals(List.of(), options.packageManagerArgs());
+        assertEquals(List.of(), options.projectToolArgs());
     }
 
     @Test
@@ -170,7 +170,7 @@ class DefaultOptionsBuilderTest {
         assertSame(builder, builder.withPublish(false));
         assertSame(builder, builder.withProfiles(List.of("dev")));
         assertSame(builder, builder.withPropertyArgs(List.of("-DskipTests")));
-        assertSame(builder, builder.withPackageManagerArgs(List.of("--offline")));
+        assertSame(builder, builder.withProjectToolArgs(List.of("--offline")));
     }
 
     @Test
@@ -179,7 +179,7 @@ class DefaultOptionsBuilderTest {
                 .withPublish(false)
                 .withProfiles(List.of("dev"))
                 .withPropertyArgs(List.of("-DskipTests"))
-                .withPackageManagerArgs(List.of("--offline"));
+                .withProjectToolArgs(List.of("--offline"));
 
         BuildStep.Options first = builder.build();
         BuildStep.Options second = builder.build();
@@ -188,6 +188,6 @@ class DefaultOptionsBuilderTest {
         assertEquals(first.publish(), second.publish());
         assertEquals(first.profiles(), second.profiles());
         assertEquals(first.propertyArgs(), second.propertyArgs());
-        assertEquals(first.packageManagerArgs(), second.packageManagerArgs());
+        assertEquals(first.projectToolArgs(), second.projectToolArgs());
     }
 }

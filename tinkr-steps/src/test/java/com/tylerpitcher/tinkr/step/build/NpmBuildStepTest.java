@@ -54,7 +54,7 @@ class NpmBuildStepTest {
     }
 
     @Test
-    void shouldIncludePackageManagerArgs() {
+    void shouldIncludeProjectToolArgs() {
         BuildStep.Options options = new DefaultOptions(
                 false, List.of(), List.of(), List.of("--silent", "--offline")
         );

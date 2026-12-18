@@ -15,22 +15,24 @@
  */
 package com.tylerpitcher.tinkr.step;
 
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+
 import java.util.List;
 
 /**
- * Defines the additional configuration options supported by a package manager.
+ * Defines the additional configuration options supported by a tool.
  *
- * <p>Implementations provide arguments that are should be passed directly to the package
- * manager during execution.</p>
+ * <p>Implementations provide arguments that are should be passed directly to the project
+ * tool during runs.</p>
  *
- * @see com.tylerpitcher.tinkr.engine.sdk.PackageManager
+ * @see ProjectTool
  */
-public interface PackageManagerOptions {
+public interface ProjectToolOptions {
 
     /**
-     * Returns the additional arguments supplied directly to the package manager.
+     * Returns the additional arguments supplied directly to the project tool.
      *
-     * @return the package manager arguments
+     * @return the project tool arguments
      */
-    List<String> packageManagerArgs();
+    List<String> projectToolArgs();
 }

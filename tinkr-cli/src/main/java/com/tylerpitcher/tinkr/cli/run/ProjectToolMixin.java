@@ -15,28 +15,28 @@
  */
 package com.tylerpitcher.tinkr.cli.run;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import picocli.CommandLine.Option;
 
 /**
- * Picocli mixin providing options for configuring the package manager.
+ * Picocli mixin providing options for configuring the project tool.
  */
-public final class PackageManagerMixin {
+public final class ProjectToolMixin {
 
     /**
-     * Package manager used to execute project operations.
+     * Project tool used to execute project operations.
      */
     @Option(
-            names = {"-m", "--package-manager"},
-            description = "Package manager of the project. Values: ${COMPLETION-CANDIDATES}",
+            names = {"-t", "--project-tool"},
+            description = "Main tool of the project. Values: ${COMPLETION-CANDIDATES}",
             defaultValue = "NONE",
             required = true
     )
-    public PackageManager packageManager;
+    public ProjectTool projectTool;
 
     /**
-     * Creates the package manager options mixin.
+     * Creates the project tool options mixin.
      */
-    public PackageManagerMixin() {
+    public ProjectToolMixin() {
     }
 }

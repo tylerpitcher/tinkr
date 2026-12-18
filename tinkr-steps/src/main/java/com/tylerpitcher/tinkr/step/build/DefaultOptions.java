@@ -23,14 +23,14 @@ import java.util.List;
  * @param publish whether the build should publish its artifacts
  * @param profiles the build profiles to activate
  * @param propertyArgs the additional property arguments supplied to the build
- * @param packageManagerArgs the additional arguments supplied to the package manager
+ * @param projectToolArgs the additional arguments supplied to the project tool
  */
 record DefaultOptions(boolean publish, List<String> profiles, List<String> propertyArgs,
-                      List<String> packageManagerArgs) implements BuildStep.Options {
+                      List<String> projectToolArgs) implements BuildStep.Options {
 
     DefaultOptions {
         profiles = List.copyOf(profiles);
         propertyArgs = List.copyOf(propertyArgs);
-        packageManagerArgs = List.copyOf(packageManagerArgs);
+        projectToolArgs = List.copyOf(projectToolArgs);
     }
 }

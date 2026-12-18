@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.version;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import com.tylerpitcher.tinkr.engine.sdk.Step;
 
 /**
@@ -24,7 +24,7 @@ import com.tylerpitcher.tinkr.engine.sdk.Step;
  * <p>Provides a factory method and options contract for configuring versioning.</p>
  *
  * @see Step
- * @see PackageManager
+ * @see ProjectTool
  */
 public sealed interface VersionStep extends Step<VersionStep.Options>
         permits AbstractVersionStep, CompositeVersionStep {
@@ -42,11 +42,11 @@ public sealed interface VersionStep extends Step<VersionStep.Options>
     /**
      * Creates a version step.
      *
-     * @param packageManager the package manager used to run the version
+     * @param projectTool the project tool used to run the version
      * @return a new version step
      */
-    static VersionStep create(PackageManager packageManager) {
-        return new CompositeVersionStep(packageManager);
+    static VersionStep create(ProjectTool projectTool) {
+        return new CompositeVersionStep(projectTool);
     }
 
     /**

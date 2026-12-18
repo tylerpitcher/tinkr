@@ -32,7 +32,7 @@ final class DefaultOptionsBuilder implements BuildStep.OptionsBuilder {
 
     private final List<String> propertyArgs = new ArrayList<>();
 
-    private final List<String> packageManagerArgs = new ArrayList<>();
+    private final List<String> projectToolArgs = new ArrayList<>();
 
     @Override
     public BuildStep.OptionsBuilder withPublish(boolean publish) {
@@ -57,15 +57,15 @@ final class DefaultOptionsBuilder implements BuildStep.OptionsBuilder {
     }
 
     @Override
-    public BuildStep.OptionsBuilder withPackageManagerArgs(List<String> packageManagerArgs) {
-        if (packageManagerArgs != null) {
-            this.packageManagerArgs.addAll(packageManagerArgs);
+    public BuildStep.OptionsBuilder withProjectToolArgs(List<String> projectToolArgs) {
+        if (projectToolArgs != null) {
+            this.projectToolArgs.addAll(projectToolArgs);
         }
         return this;
     }
 
     @Override
     public BuildStep.Options build() {
-        return new DefaultOptions(publish, profiles, propertyArgs, packageManagerArgs);
+        return new DefaultOptions(publish, profiles, propertyArgs, projectToolArgs);
     }
 }

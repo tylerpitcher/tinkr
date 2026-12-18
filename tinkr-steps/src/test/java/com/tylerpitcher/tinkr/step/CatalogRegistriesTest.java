@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 import com.tylerpitcher.tinkr.step.log.LogStep;
 
@@ -50,17 +50,17 @@ class CatalogRegistriesTest {
 
         assertInstanceOf(
                 LogStep.class,
-                registry.find(LogStep.IDENTITY, PackageManager.NONE)
+                registry.find(LogStep.IDENTITY, ProjectTool.NONE)
         );
 
         assertInstanceOf(
                 BuildStep.class,
-                registry.find(BuildStep.IDENTITY, PackageManager.MAVEN)
+                registry.find(BuildStep.IDENTITY, ProjectTool.MAVEN)
         );
 
         assertInstanceOf(
                 BuildStep.class,
-                registry.find(BuildStep.IDENTITY, PackageManager.MAVEN)
+                registry.find(BuildStep.IDENTITY, ProjectTool.MAVEN)
         );
     }
 }

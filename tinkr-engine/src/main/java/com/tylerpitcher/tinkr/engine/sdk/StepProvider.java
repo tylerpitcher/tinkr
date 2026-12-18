@@ -18,20 +18,20 @@ package com.tylerpitcher.tinkr.engine.sdk;
 /**
  * A functional provider for supplying Tinkr execution steps.
  *
- * <p>Implementations supply a step appropriate for the specified package manager.</p>
+ * <p>Implementations supply a step appropriate for the specified project tool.</p>
  *
  * @see Step
- * @see PackageManager
+ * @see ProjectTool
  */
 @FunctionalInterface
 public interface StepProvider {
 
     /**
-     * Supplies a step for the specified package manager.
+     * Supplies a step for the specified project tool.
      *
-     * @param packageManager the package manager associated with the step
+     * @param projectTool the tool associated with the step
      * @return the supplied step
      */
-    Step<?> supply(PackageManager packageManager);
+    Step<?> supply(ProjectTool projectTool);
 
 }

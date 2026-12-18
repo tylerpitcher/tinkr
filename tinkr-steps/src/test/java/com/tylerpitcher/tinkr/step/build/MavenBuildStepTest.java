@@ -68,7 +68,7 @@ class MavenBuildStepTest {
     }
 
     @Test
-    void shouldIncludePackageManagerArgs() {
+    void shouldIncludeProjectToolArgs() {
         BuildStep.Options options = new DefaultOptions(
                 true, List.of(), List.of(), List.of("--batch-mode", "--offline")
         );

@@ -15,20 +15,20 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.PackageManager;
+import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
 
 /**
  * Composite implementation of {@link BuildStep} that delegates build operations
- * to a package manager-specific step.
+ * to a project tool-specific step.
  *
- * <p>Resolves the appropriate build step based on the configured package manager.</p>
+ * <p>Resolves the appropriate build step based on the configured project tool.</p>
  */
 final class CompositeBuildStep implements BuildStep {
 
-    private final PackageManager packageManager;
+    private final ProjectTool projectTool;
 
-    CompositeBuildStep(PackageManager packageManager) {
-        this.packageManager = packageManager;
+    CompositeBuildStep(ProjectTool projectTool) {
+        this.projectTool = projectTool;
     }
 
     @Override
@@ -37,14 +37,14 @@ final class CompositeBuildStep implements BuildStep {
     }
 
     BuildStep resolveStep() {
-        if (packageManager == null) {
-            throw new UnsupportedOperationException("Cannot resolve build step without a package manager");
+        if (projectTool == null) {
+            throw new UnsupportedOperationException("Cannot resolve build step without a project tool");
         }
 
-        return switch (packageManager) {
+        return switch (projectTool) {
             case MAVEN -> new MavenBuildStep();
             case NPM -> new NpmBuildStep();
-            default -> throw new UnsupportedOperationException(packageManager + " is not supported");
+            default -> throw new UnsupportedOperationException(projectTool + " is not supported");
         };
     }
 }

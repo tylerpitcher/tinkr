@@ -45,10 +45,10 @@ final class BuildMixin implements BuildStep.Options {
     private List<String> propertyArgs;
 
     @Option(
-            names = {"-a", "--package-manager-args"},
-            description = "Additional arguments to pass directly to the package manager."
+            names = {"-a", "--project-tool-args"},
+            description = "Additional arguments to pass directly to the project tool."
     )
-    private List<String> packageManagerArgs;
+    private List<String> projectToolArgs;
 
     @Override
     public boolean publish() {
@@ -66,7 +66,7 @@ final class BuildMixin implements BuildStep.Options {
     }
 
     @Override
-    public List<String> packageManagerArgs() {
-        return packageManagerArgs;
+    public List<String> projectToolArgs() {
+        return projectToolArgs;
     }
 }

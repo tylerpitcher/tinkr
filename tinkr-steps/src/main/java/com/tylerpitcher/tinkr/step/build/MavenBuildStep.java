@@ -45,7 +45,7 @@ final class MavenBuildStep extends ProcessCommandStep<BuildStep.Options>
             }
         }
 
-        addPackageManagerArgs(command, options);
+        addProjectToolArgs(command, options);
 
         return command;
     }
