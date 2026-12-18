@@ -51,7 +51,7 @@ public final class ProjectToolMixin {
 
         @Override
         public ProjectTool convert(String value) {
-            String key = value.toLowerCase(Locale.ROOT);
+            String key = value.toUpperCase(Locale.ROOT);
             return ProjectTool.valueOf(key);
         }
     }
