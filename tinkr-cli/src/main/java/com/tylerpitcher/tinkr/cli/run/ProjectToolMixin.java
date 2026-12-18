@@ -16,7 +16,10 @@
 package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+import picocli.CommandLine;
 import picocli.CommandLine.Option;
+
+import java.util.Locale;
 
 /**
  * Picocli mixin providing options for configuring the project tool.
@@ -30,6 +33,7 @@ public final class ProjectToolMixin {
             names = {"-t", "--project-tool"},
             description = "Main tool of the project. Values: ${COMPLETION-CANDIDATES}",
             defaultValue = "NONE",
+            converter = ProjectToolConverter.class,
             required = true
     )
     public ProjectTool projectTool;
@@ -38,5 +42,17 @@ public final class ProjectToolMixin {
      * Creates the project tool options mixin.
      */
     public ProjectToolMixin() {
+    }
+
+    /**
+     * Converter for string values to {@link ProjectTool} enum values.
+     */
+    private static class ProjectToolConverter implements CommandLine.ITypeConverter<ProjectTool> {
+
+        @Override
+        public ProjectTool convert(String value) {
+            String key = value.toLowerCase(Locale.ROOT);
+            return ProjectTool.valueOf(key);
+        }
     }
 }
