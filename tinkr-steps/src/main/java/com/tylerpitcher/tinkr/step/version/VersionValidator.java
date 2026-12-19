@@ -22,11 +22,18 @@ import java.util.regex.Pattern;
  */
 final class VersionValidator {
 
+    private static final String NUMERIC_IDENTIFIER = "(?:0|[1-9][0-9]*)";
+
+    private static final String PRERELEASE_IDENTIFIER =
+            "(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)";
+
     private static final Pattern SEMVER_PATTERN = Pattern.compile(
-            "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)"
-                    + "(?:-((?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)"
-                    + "(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
-                    + "(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$"
+            "^" + NUMERIC_IDENTIFIER
+                    + "\\." + NUMERIC_IDENTIFIER
+                    + "\\." + NUMERIC_IDENTIFIER
+                    + "(?:-" + PRERELEASE_IDENTIFIER
+                    + "(?:\\." + PRERELEASE_IDENTIFIER + ")*+)?"
+                    + "(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*+)?$"
     );
 
     private VersionValidator() {
