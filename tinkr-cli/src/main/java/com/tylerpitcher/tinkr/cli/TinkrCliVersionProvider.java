@@ -36,10 +36,14 @@ public final class TinkrCliVersionProvider implements IVersionProvider {
         String version = TinkrCliVersionProvider.class.getPackage()
                 .getImplementationVersion();
 
+        return new String[]{resolveVersion(version)};
+    }
+
+    static String resolveVersion(String version) {
         if (version == null || version.isBlank()) {
-            version = "unknown";
+            return "unknown";
         }
 
-        return new String[] { version };
+        return version;
     }
 }
