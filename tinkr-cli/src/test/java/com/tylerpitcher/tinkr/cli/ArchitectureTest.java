@@ -24,7 +24,7 @@ import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
 import picocli.CommandLine.Command;
 
 /**
- * Architectural rules for the cli module.
+ * Architectural rules for the CLI module.
  *
  * <p>These rules enforce design conventions, API visibility,
  * and dependency constraints to maintain architectural consistency.</p>
