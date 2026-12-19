@@ -29,7 +29,7 @@
         <logback.version>1.6.8</logback.version>
         <junit.version>5.14.2</junit.version>
         <mockito.version>5.23.0</mockito.version>
-        <archunit.version>1.5.0</archunit.version>
+        <archunit.version>1.5.1</archunit.version>
     </properties>
 
     <modules>
