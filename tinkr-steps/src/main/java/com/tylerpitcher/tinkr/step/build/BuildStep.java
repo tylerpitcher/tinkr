@@ -15,8 +15,8 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 import com.tylerpitcher.tinkr.step.ProjectToolOptions;
 
 import java.util.List;

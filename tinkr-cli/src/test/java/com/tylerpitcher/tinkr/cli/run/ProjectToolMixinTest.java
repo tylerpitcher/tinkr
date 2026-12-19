@@ -16,7 +16,7 @@
 package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.cli.MockMixinCommand;
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 

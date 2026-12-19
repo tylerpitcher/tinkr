@@ -13,31 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.engine.spi;
 
 /**
- * Identifies the project tool used to manage dependencies
- * and artifacts within the Tinkr execution framework.
+ * Defines a step within the Tinkr execution framework.
+ *
+ * <p>Implementations provide the execution logic and declare the options
+ * required to configure the step.</p>
+ *
+ * @param <T> the type of options required to execute the step
+ * @see OptionsTypeProvider
  */
-public enum ProjectTool {
+public interface Step<T> extends OptionsTypeProvider<T> {
 
     /**
-     * Apache Maven.
+     * Runs the step using the supplied options.
+     *
+     * @param options the options used to configure the step
      */
-    MAVEN,
+    void run(T options);
 
-    /**
-     * Helm package manager for Kubernetes applications.
-     */
-    HELM,
-
-    /**
-     * Node Package Manager (npm).
-     */
-    NPM,
-
-    /**
-     * Indicates that no project tool is required.
-     */
-    NONE;
 }

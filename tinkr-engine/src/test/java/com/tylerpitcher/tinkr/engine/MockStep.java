@@ -15,13 +15,13 @@
  */
 package com.tylerpitcher.tinkr.engine;
 
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * Mock implementation of {@link Step} that captures execution details
+ * Mock implementation of {@link Step} that captures run details
  * for use in unit tests.
  */
 class MockStep implements Step<MockStep.MockOptions> {

@@ -13,25 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.engine.spi;
 
 /**
- * A functional provider for supplying Tinkr execution steps.
+ * Provides the options type associated with a Tinkr component.
  *
- * <p>Implementations supply a step appropriate for the specified project tool.</p>
+ * <p>Allows the framework to determine the expected options type at runtime,
+ * enabling type-aware configuration and execution.</p>
  *
- * @see Step
- * @see ProjectTool
+ * @param <T> the type of options provided by the implementing component
  */
-@FunctionalInterface
-public interface StepProvider {
+public interface OptionsTypeProvider<T> {
 
     /**
-     * Supplies a step for the specified project tool.
+     * Returns the class representing the options type.
      *
-     * @param projectTool the tool associated with the step
-     * @return the supplied step
+     * @return the options class
      */
-    Step<?> supply(ProjectTool projectTool);
+    Class<T> optionsType();
 
 }

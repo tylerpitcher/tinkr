@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.engine;
 
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

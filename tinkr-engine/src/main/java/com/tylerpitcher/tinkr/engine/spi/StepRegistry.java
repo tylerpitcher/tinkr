@@ -13,27 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.engine.spi;
 
-import java.util.List;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 
 /**
- * Defines a step that depends on other steps completing before it can run.
+ * Provides access to registered steps within the Tinkr framework.
  *
- * <p>Implementations declare their dependencies by providing the classes
- * of the steps that must successfully complete before this step runs.</p>
+ * <p>Resolves steps by their identity and the project tool they support.</p>
  *
- * @param <T> the type of options required to run the step
  * @see Step
+ * @see ProjectTool
  */
-public interface DependentStep<T> extends Step<T> {
+public interface StepRegistry {
 
     /**
-     * Returns the steps that must successfully complete before this step
-     * can run.
+     * Finds a step matching the specified identity and project tool.
      *
-     * @return the classes of the dependent step's prerequisites
+     * @param identity the identity of the step to find
+     * @param projectTool the project tool associated with the step
+     * @return the matching step
      */
-    List<Class<? extends Step<?>>> dependencies();
+    Step<?> find(String identity, ProjectTool projectTool);
 
 }

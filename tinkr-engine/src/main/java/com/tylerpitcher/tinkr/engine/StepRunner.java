@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.engine;
 
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 
 /**
  * Provides utility methods for running Tinkr steps.

@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.version;
 
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 
 /**
  * Composite implementation of {@link VersionStep} that delegates version operations

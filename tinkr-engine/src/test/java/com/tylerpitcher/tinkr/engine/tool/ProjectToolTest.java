@@ -13,23 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.engine.tool;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 /**
- * Provides the options type associated with a Tinkr component.
- *
- * <p>Allows the framework to determine the expected options type at runtime,
- * enabling type-aware configuration and execution.</p>
- *
- * @param <T> the type of options provided by the implementing component
+ * Unit tests for {@link ProjectTool}.
  */
-public interface OptionsTypeProvider<T> {
+class ProjectToolTest {
 
-    /**
-     * Returns the class representing the options type.
-     *
-     * @return the options class
-     */
-    Class<T> optionsType();
-
+    @ParameterizedTest
+    @ValueSource(strings = {"NPM", "MAVEN", "HELM", "NONE"})
+    void shouldResolveProjectToolByName(String name) {
+        assertDoesNotThrow(() -> ProjectTool.valueOf(name));
+    }
 }

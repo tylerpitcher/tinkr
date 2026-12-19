@@ -19,7 +19,7 @@ import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
 import com.tylerpitcher.tinkr.cli.run.ProjectToolMixin;
 import com.tylerpitcher.tinkr.engine.StepRunner;
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 import com.tylerpitcher.tinkr.step.version.VersionStep;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;

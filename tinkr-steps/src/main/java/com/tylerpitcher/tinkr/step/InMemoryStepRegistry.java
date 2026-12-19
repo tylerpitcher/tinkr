@@ -15,9 +15,9 @@
  */
 package com.tylerpitcher.tinkr.step;
 
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
-import com.tylerpitcher.tinkr.engine.sdk.Step;
-import com.tylerpitcher.tinkr.engine.sdk.StepProvider;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
+import com.tylerpitcher.tinkr.engine.spi.Step;
+import com.tylerpitcher.tinkr.engine.spi.StepProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

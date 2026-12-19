@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.log;
 
-import com.tylerpitcher.tinkr.engine.sdk.Step;
+import com.tylerpitcher.tinkr.engine.spi.Step;
 
 /**
  * Defines a step that writes a message to the application log.

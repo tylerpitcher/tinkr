@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk.message;
+package com.tylerpitcher.tinkr.engine.message;
 
 import java.util.Optional;
 

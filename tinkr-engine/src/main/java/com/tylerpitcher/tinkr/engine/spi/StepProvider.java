@@ -13,25 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.sdk;
+package com.tylerpitcher.tinkr.engine.spi;
+
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 
 /**
- * Provides access to registered steps within the Tinkr framework.
+ * A functional provider for supplying Tinkr execution steps.
  *
- * <p>Resolves steps by their identity and the project tool they support.</p>
+ * <p>Implementations supply a step appropriate for the specified project tool.</p>
  *
  * @see Step
  * @see ProjectTool
  */
-public interface StepRegistry {
+@FunctionalInterface
+public interface StepProvider {
 
     /**
-     * Finds a step matching the specified identity and project tool.
+     * Supplies a step for the specified project tool.
      *
-     * @param identity the identity of the step to find
-     * @param projectTool the project tool associated with the step
-     * @return the matching step
+     * @param projectTool the tool associated with the step
+     * @return the supplied step
      */
-    Step<?> find(String identity, ProjectTool projectTool);
+    Step<?> supply(ProjectTool projectTool);
 
 }

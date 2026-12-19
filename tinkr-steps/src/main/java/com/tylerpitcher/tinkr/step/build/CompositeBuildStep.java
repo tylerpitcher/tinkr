@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.step.build;
 
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 
 /**
  * Composite implementation of {@link BuildStep} that delegates build operations

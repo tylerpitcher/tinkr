@@ -15,7 +15,7 @@
  */
 package com.tylerpitcher.tinkr.cli.run;
 
-import com.tylerpitcher.tinkr.engine.sdk.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 

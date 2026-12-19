@@ -15,8 +15,8 @@
  */
 package com.tylerpitcher.tinkr.step;
 
-import com.tylerpitcher.tinkr.engine.sdk.StepProvider;
-import com.tylerpitcher.tinkr.engine.sdk.StepRegistry;
+import com.tylerpitcher.tinkr.engine.spi.StepProvider;
+import com.tylerpitcher.tinkr.engine.spi.StepRegistry;
 
 /**
  * A modifiable registry of steps within the Tinkr framework.
