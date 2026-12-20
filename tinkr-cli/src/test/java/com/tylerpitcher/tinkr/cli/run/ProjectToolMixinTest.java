@@ -17,6 +17,7 @@ package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.cli.MockMixinCommand;
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectToolResolver;
 import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 
@@ -29,13 +30,16 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class ProjectToolMixinTest {
 
     @Test
-    void projectToolShouldDefaultToNone() {
+    void projectToolShouldAutomaticallyResolveWhenNotProvided() {
         ProjectToolMixin mixin = new ProjectToolMixin();
         CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
 
         assertEquals(0, commandLine.execute());
 
-        assertEquals(ProjectTool.NONE, mixin.projectTool);
+        assertEquals(
+                ProjectToolResolver.resolve(ProjectToolMixin.PROJECT_DIR),
+                mixin.projectTool()
+        );
     }
 
     @Test
@@ -64,6 +68,11 @@ class ProjectToolMixinTest {
     }
 
     @Test
+    void projectToolShouldAcceptNone() {
+        assertProjectTool("NONE", ProjectTool.NONE);
+    }
+
+    @Test
     void projectToolShouldRejectInvalidValue() {
         ProjectToolMixin mixin = new ProjectToolMixin();
         CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
@@ -81,6 +90,6 @@ class ProjectToolMixinTest {
         int exitCode = commandLine.execute("--project-tool", value);
 
         assertEquals(0, exitCode);
-        assertEquals(expected, mixin.projectTool);
+        assertEquals(expected, mixin.projectTool());
     }
 }

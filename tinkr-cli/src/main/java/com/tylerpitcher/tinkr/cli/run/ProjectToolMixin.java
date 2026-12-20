@@ -16,9 +16,11 @@
 package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
+import com.tylerpitcher.tinkr.engine.tool.ProjectToolResolver;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 
+import java.nio.file.Path;
 import java.util.Locale;
 
 /**
@@ -26,22 +28,39 @@ import java.util.Locale;
  */
 public final class ProjectToolMixin {
 
+    static final Path PROJECT_DIR = Path.of(".");
+
     /**
      * Project tool used to execute project operations.
      */
     @Option(
             names = {"-t", "--project-tool"},
             description = "Main tool of the project. Values: ${COMPLETION-CANDIDATES}",
-            defaultValue = "NONE",
-            converter = ProjectToolConverter.class,
-            required = true
+            converter = ProjectToolConverter.class
     )
-    public ProjectTool projectTool;
+    private ProjectTool projectTool;
 
     /**
      * Creates the project tool options mixin.
      */
     public ProjectToolMixin() {
+    }
+
+    /**
+     * Returns the configured project tool, automatically resolving it from the
+     * current working directory if none was explicitly provided.
+     *
+     * <p>The resolved value is cached so that project tool detection only occurs
+     * once.</p>
+     *
+     * @return the configured or automatically detected project tool
+     */
+    public ProjectTool projectTool() {
+        if (projectTool == null) {
+            projectTool = ProjectToolResolver.resolve(PROJECT_DIR);
+        }
+
+        return projectTool;
     }
 
     /**

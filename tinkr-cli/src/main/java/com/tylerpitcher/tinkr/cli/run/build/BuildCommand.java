@@ -54,7 +54,7 @@ public class BuildCommand implements Runnable {
 
     @Override
     public void run() {
-        Step<?> step = parent.registry.find(BuildStep.IDENTITY, projectToolMixin.projectTool);
+        Step<?> step = parent.registry.find(BuildStep.IDENTITY, projectToolMixin.projectTool());
         StepRunner.run(step, buildMixin);
     }
 }

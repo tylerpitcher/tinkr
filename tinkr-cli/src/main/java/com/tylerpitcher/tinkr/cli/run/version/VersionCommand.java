@@ -53,7 +53,7 @@ public class VersionCommand implements Runnable {
 
     @Override
     public void run() {
-        Step<?> step = parent.registry.find(VersionStep.IDENTITY, projectToolMixin.projectTool);
+        Step<?> step = parent.registry.find(VersionStep.IDENTITY, projectToolMixin.projectTool());
         StepRunner.run(step, versionMixin);
     }
 }
