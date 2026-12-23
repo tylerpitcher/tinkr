@@ -17,6 +17,8 @@ package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import com.tylerpitcher.tinkr.engine.tool.ProjectToolResolver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 
@@ -29,6 +31,8 @@ import java.util.Locale;
 public final class ProjectToolMixin {
 
     static final Path PROJECT_DIR = Path.of(".");
+
+    private static final Logger LOG = LoggerFactory.getLogger(ProjectToolMixin.class);
 
     /**
      * Project tool used to execute project operations.
@@ -57,6 +61,7 @@ public final class ProjectToolMixin {
      */
     public ProjectTool projectTool() {
         if (projectTool == null) {
+            LOG.info("Attempting automatic resolution for project tool");
             projectTool = ProjectToolResolver.resolve(PROJECT_DIR);
         }
 

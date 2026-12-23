@@ -60,7 +60,7 @@ public final class ProjectToolResolver {
         for (ProjectTool tool : ProjectTool.values()) {
             LOG.debug("Checking for {}", tool);
             if (hasProjectMarker(dir, tool)) {
-                LOG.info("Detected project tool: {}", tool);
+                LOG.info("Detected {} project", tool);
                 return tool;
             }
         }
