@@ -44,7 +44,7 @@ final class CompositeBuildStep implements BuildStep {
         return switch (projectTool) {
             case MAVEN -> new MavenBuildStep();
             case NPM -> new NpmBuildStep();
-            default -> throw new UnsupportedOperationException(projectTool + " is not supported");
+            default -> throw new UnsupportedOperationException(projectTool + " tool is not supported");
         };
     }
 }

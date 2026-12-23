@@ -58,7 +58,6 @@ public final class ProjectToolResolver {
 
         LOG.info("Resolving project tool for: {}", dir);
         for (ProjectTool tool : ProjectTool.values()) {
-            LOG.debug("Checking for {}", tool);
             if (hasProjectMarker(dir, tool)) {
                 LOG.info("Detected {} project", tool);
                 return tool;
@@ -71,6 +70,12 @@ public final class ProjectToolResolver {
 
     static boolean hasProjectMarker(Path dir, ProjectTool tool) {
         String marker = PROJECT_MARKERS.get(tool);
-        return marker != null && Files.isRegularFile(dir.resolve(marker));
+
+        if (marker == null) {
+            return false;
+        }
+
+        LOG.debug("Checking for {}", tool);
+        return Files.isRegularFile(dir.resolve(marker));
     }
 }
