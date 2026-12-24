@@ -38,4 +38,4 @@ jobs:
 
       - name: Build project
         run: |
-          tinkr run build -t=maven
+          tinkr run build -t=maven -p=native
