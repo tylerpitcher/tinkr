@@ -15,7 +15,6 @@
  */
 package com.tylerpitcher.tinkr.cli.run.version;
 
-import com.tylerpitcher.tinkr.cli.MockMixinCommand;
 import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 
@@ -28,8 +27,8 @@ class VersionMixinTest {
 
     @Test
     void versionShouldBeRequired() {
-        VersionMixin mixin = new VersionMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockVersionCommand command = new MockVersionCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute();
 
@@ -38,23 +37,39 @@ class VersionMixinTest {
 
     @Test
     void versionShouldAcceptLongOption() {
-        VersionMixin mixin = new VersionMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockVersionCommand command = new MockVersionCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute("--project-version", "1.2.3");
 
         assertEquals(0, exitCode);
-        assertEquals("1.2.3", mixin.version());
+        assertEquals("1.2.3", command.mixin.version());
     }
 
     @Test
     void versionShouldAcceptShortOption() {
-        VersionMixin mixin = new VersionMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockVersionCommand command = new MockVersionCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute("-v", "2.0.0");
 
         assertEquals(0, exitCode);
-        assertEquals("2.0.0", mixin.version());
+        assertEquals("2.0.0", command.mixin.version());
+    }
+
+    /**
+     * Mock version command for testing mixin.
+     */
+    @CommandLine.Command
+    private static final class MockVersionCommand implements Runnable {
+
+        @CommandLine.Mixin
+        private VersionMixin mixin;
+
+
+        @Override
+        public void run() {
+
+        }
     }
 }

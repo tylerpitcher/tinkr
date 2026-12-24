@@ -15,7 +15,6 @@
  */
 package com.tylerpitcher.tinkr.cli.run;
 
-import com.tylerpitcher.tinkr.cli.MockMixinCommand;
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import com.tylerpitcher.tinkr.engine.tool.ProjectToolResolver;
 import org.junit.jupiter.api.Test;
@@ -31,14 +30,14 @@ class ProjectToolMixinTest {
 
     @Test
     void projectToolShouldAutomaticallyResolveWhenNotProvided() {
-        ProjectToolMixin mixin = new ProjectToolMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockProjectToolCommand command = new MockProjectToolCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         assertEquals(0, commandLine.execute());
 
         assertEquals(
                 ProjectToolResolver.resolve(ProjectToolMixin.PROJECT_DIR),
-                mixin.projectTool()
+                command.mixin.projectTool()
         );
     }
 
@@ -74,8 +73,8 @@ class ProjectToolMixinTest {
 
     @Test
     void projectToolShouldRejectInvalidValue() {
-        ProjectToolMixin mixin = new ProjectToolMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockProjectToolCommand command = new MockProjectToolCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute("--project-tool", "invalid");
 
@@ -84,12 +83,27 @@ class ProjectToolMixinTest {
     }
 
     private void assertProjectTool(String value, ProjectTool expected) {
-        ProjectToolMixin mixin = new ProjectToolMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockProjectToolCommand command = new MockProjectToolCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute("--project-tool", value);
 
         assertEquals(0, exitCode);
-        assertEquals(expected, mixin.projectTool());
+        assertEquals(expected, command.mixin.projectTool());
+    }
+
+    /**
+     * Mock project command for testing mixin.
+     */
+    @CommandLine.Command
+    private static final class MockProjectToolCommand implements Runnable {
+
+        @CommandLine.Mixin
+        private ProjectToolMixin mixin;
+
+        @Override
+        public void run() {
+
+        }
     }
 }

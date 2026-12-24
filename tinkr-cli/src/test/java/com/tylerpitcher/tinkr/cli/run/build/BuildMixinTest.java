@@ -15,7 +15,6 @@
  */
 package com.tylerpitcher.tinkr.cli.run.build;
 
-import com.tylerpitcher.tinkr.cli.MockMixinCommand;
 import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 
@@ -33,39 +32,39 @@ class BuildMixinTest {
 
     @Test
     void publishShouldDefaultToTrue() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         assertEquals(0, commandLine.execute());
 
-        assertTrue(mixin.publish());
+        assertTrue(command.mixin.publish());
     }
 
     @Test
     void publishShouldAcceptFalseValue() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute("--publish=false");
 
         assertEquals(0, exitCode);
-        assertFalse(mixin.publish());
+        assertFalse(command.mixin.publish());
     }
 
     @Test
     void profilesShouldDefaultToNull() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         assertEquals(0, commandLine.execute());
 
-        assertNull(mixin.profiles());
+        assertNull(command.mixin.profiles());
     }
 
     @Test
     void profilesShouldAcceptConfiguredValues() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute(
                 "--profiles", "dev",
@@ -73,13 +72,13 @@ class BuildMixinTest {
         );
 
         assertEquals(0, exitCode);
-        assertEquals(List.of("dev", "production"), mixin.profiles());
+        assertEquals(List.of("dev", "production"), command.mixin.profiles());
     }
 
     @Test
     void propertyArgsShouldAcceptConfiguredValues() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute(
                 "--property=-DskipTests",
@@ -89,14 +88,14 @@ class BuildMixinTest {
         assertEquals(0, exitCode);
         assertEquals(
                 List.of("-DskipTests", "-Drevision=1.0.0"),
-                mixin.propertyArgs()
+                command.mixin.propertyArgs()
         );
     }
 
     @Test
     void projectToolArgsShouldAcceptConfiguredValues() {
-        BuildMixin mixin = new BuildMixin();
-        CommandLine commandLine = new CommandLine(new MockMixinCommand<>(mixin));
+        MockBuildCommand command = new MockBuildCommand();
+        CommandLine commandLine = new CommandLine(command);
 
         int exitCode = commandLine.execute(
                 "--project-tool-args=--offline",
@@ -106,7 +105,22 @@ class BuildMixinTest {
         assertEquals(0, exitCode);
         assertEquals(
                 List.of("--offline", "--batch-mode"),
-                mixin.projectToolArgs()
+                command.mixin.projectToolArgs()
         );
+    }
+
+    /**
+     * Mock build command for testing mixin.
+     */
+    @CommandLine.Command
+    private static final class MockBuildCommand implements Runnable {
+
+        @CommandLine.Mixin
+        private BuildMixin mixin;
+
+        @Override
+        public void run() {
+
+        }
     }
 }
