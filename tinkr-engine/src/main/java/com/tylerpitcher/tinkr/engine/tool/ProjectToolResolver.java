@@ -15,12 +15,11 @@
  */
 package com.tylerpitcher.tinkr.engine.tool;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Resolves the project tool associated with a project directory.
@@ -32,7 +31,7 @@ import java.util.Map;
  */
 public final class ProjectToolResolver {
 
-    private static final Logger LOG = LoggerFactory.getLogger(ProjectToolResolver.class);
+    private static final Logger LOG = Logger.getLogger(ProjectToolResolver.class.getName());
 
     private static final Map<ProjectTool, String> PROJECT_MARKERS = Map.of(
             ProjectTool.MAVEN, "pom.xml",
@@ -56,10 +55,10 @@ public final class ProjectToolResolver {
             throw new IllegalArgumentException("Project path must be an existing directory: " + dir);
         }
 
-        LOG.info("Resolving project tool for: {}", dir);
+        LOG.info("Resolving project tool for: " + dir);
         for (ProjectTool tool : ProjectTool.values()) {
             if (hasProjectMarker(dir, tool)) {
-                LOG.info("Detected {} project", tool);
+                LOG.info("Detected " + tool + " project");
                 return tool;
             }
         }
@@ -75,7 +74,7 @@ public final class ProjectToolResolver {
             return false;
         }
 
-        LOG.debug("Checking for {}", tool);
+        LOG.log(Level.FINEST, "Checking for " + tool);
         return Files.isRegularFile(dir.resolve(marker));
     }
 }

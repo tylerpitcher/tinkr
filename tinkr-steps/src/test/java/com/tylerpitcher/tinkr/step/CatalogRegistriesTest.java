@@ -17,7 +17,6 @@ package com.tylerpitcher.tinkr.step;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
-import com.tylerpitcher.tinkr.step.log.LogStep;
 
 import org.junit.jupiter.api.Test;
 
@@ -47,11 +46,6 @@ class CatalogRegistriesTest {
         assertNotNull(registry);
         assertInstanceOf(InMemoryStepRegistry.class, registry);
         assertFalse(registry.isEmpty());
-
-        assertInstanceOf(
-                LogStep.class,
-                registry.find(LogStep.IDENTITY, ProjectTool.NONE)
-        );
 
         assertInstanceOf(
                 BuildStep.class,

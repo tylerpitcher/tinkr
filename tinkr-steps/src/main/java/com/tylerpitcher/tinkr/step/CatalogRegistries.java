@@ -16,7 +16,6 @@
 package com.tylerpitcher.tinkr.step;
 
 import com.tylerpitcher.tinkr.step.build.BuildStep;
-import com.tylerpitcher.tinkr.step.log.LogStep;
 import com.tylerpitcher.tinkr.step.version.VersionStep;
 
 /**
@@ -46,12 +45,11 @@ public final class CatalogRegistries {
      * Creates a modifiable step registry populated with built-in step providers.
      *
      * @return a new step registry containing the providers for the built-in steps
-     * @see LogStep
      * @see BuildStep
+     * @see VersionStep
      */
     public static ModifiableStepRegistry loaded() {
         return new InMemoryStepRegistry()
-                .addProvider(LogStep.IDENTITY, _ -> LogStep.create())
                 .addProvider(BuildStep.IDENTITY, BuildStep::create)
                 .addProvider(VersionStep.IDENTITY, VersionStep::create);
     }

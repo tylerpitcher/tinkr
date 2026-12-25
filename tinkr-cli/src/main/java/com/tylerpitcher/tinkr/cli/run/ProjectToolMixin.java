@@ -17,13 +17,12 @@ package com.tylerpitcher.tinkr.cli.run;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import com.tylerpitcher.tinkr.engine.tool.ProjectToolResolver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 
 import java.nio.file.Path;
 import java.util.Locale;
+import java.util.logging.Logger;
 
 /**
  * Picocli mixin providing options for configuring the project tool.
@@ -32,7 +31,7 @@ public final class ProjectToolMixin {
 
     static final Path PROJECT_DIR = Path.of(".");
 
-    private static final Logger LOG = LoggerFactory.getLogger(ProjectToolMixin.class);
+    private static final Logger LOG = Logger.getLogger(ProjectToolMixin.class.getName());
 
     /**
      * Project tool used to execute project operations.

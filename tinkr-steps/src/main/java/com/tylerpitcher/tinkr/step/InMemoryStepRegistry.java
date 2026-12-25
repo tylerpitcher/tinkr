@@ -18,12 +18,11 @@ package com.tylerpitcher.tinkr.step;
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
 import com.tylerpitcher.tinkr.engine.spi.Step;
 import com.tylerpitcher.tinkr.engine.spi.StepProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 /**
  * In-memory implementation of {@link ModifiableStepRegistry}.
@@ -32,7 +31,7 @@ import java.util.Optional;
  */
 final class InMemoryStepRegistry implements ModifiableStepRegistry {
 
-    private static final Logger LOG = LoggerFactory.getLogger(InMemoryStepRegistry.class);
+    private static final Logger LOG = Logger.getLogger(InMemoryStepRegistry.class.getName());
 
     private final Map<String, StepProvider> providers = new HashMap<>();
 
@@ -53,7 +52,7 @@ final class InMemoryStepRegistry implements ModifiableStepRegistry {
 
         StepProvider previous = providers.put(identity, provider);
         if (previous != null) {
-            LOG.warn("Overwriting existing step provider for '{}'", identity);
+            LOG.warning("Overwriting existing step provider for '" + identity + "'");
         }
 
         return this;
@@ -65,7 +64,7 @@ final class InMemoryStepRegistry implements ModifiableStepRegistry {
 
         StepProvider removed = providers.remove(identity);
         if (removed == null) {
-            LOG.warn("Could not remove provider for '{}' because it was not found", identity);
+            LOG.warning("Could not remove provider for '" + identity + "' because it was not found");
         }
 
         return this;

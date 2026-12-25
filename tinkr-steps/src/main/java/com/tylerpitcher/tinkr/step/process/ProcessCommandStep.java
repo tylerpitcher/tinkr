@@ -17,10 +17,9 @@ package com.tylerpitcher.tinkr.step.process;
 
 import com.tylerpitcher.tinkr.engine.spi.Step;
 import com.tylerpitcher.tinkr.step.ProjectToolOptions;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * Base implementation for steps that execute external processes.
@@ -36,7 +35,7 @@ public abstract class ProcessCommandStep<T> implements Step<T> {
     /**
      * Logger used for recording process command execution updates.
      */
-    protected final Logger log = LoggerFactory.getLogger(getClass().getName());
+    protected final Logger log = Logger.getLogger(getClass().getName());
 
     /**
      * Creates a process command step.
@@ -54,7 +53,7 @@ public abstract class ProcessCommandStep<T> implements Step<T> {
         log.info("Building command from options");
         List<String> command = buildCommand(options);
 
-        log.info("Running command: {}", command);
+        log.info("Running command: " + command);
         ProcessRunner runner = createProcessRunner();
         runner.run(command);
     }
