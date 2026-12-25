@@ -16,7 +16,7 @@
 package com.tylerpitcher.tinkr.step.version;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
-import com.tylerpitcher.tinkr.engine.spi.Step;
+import com.tylerpitcher.tinkr.engine.step.Step;
 
 /**
  * Defines a step that determines the version of a project.

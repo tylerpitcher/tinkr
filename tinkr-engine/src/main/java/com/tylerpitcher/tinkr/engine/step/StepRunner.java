@@ -13,9 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine;
-
-import com.tylerpitcher.tinkr.engine.spi.Step;
+package com.tylerpitcher.tinkr.engine.step;
 
 /**
  * Provides utility methods for running Tinkr steps.

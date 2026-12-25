@@ -25,7 +25,7 @@ import com.tylerpitcher.tinkr.step.version.VersionStep;
  * built-in step providers.</p>
  *
  * @see ModifiableStepRegistry
- * @see com.tylerpitcher.tinkr.engine.spi.StepProvider
+ * @see com.tylerpitcher.tinkr.engine.step.StepProvider
  */
 public final class CatalogRegistries {
 

@@ -18,8 +18,8 @@ package com.tylerpitcher.tinkr.cli.run.build;
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
 import com.tylerpitcher.tinkr.cli.run.ProjectToolMixin;
-import com.tylerpitcher.tinkr.engine.StepRunner;
-import com.tylerpitcher.tinkr.engine.spi.Step;
+import com.tylerpitcher.tinkr.engine.step.StepRunner;
+import com.tylerpitcher.tinkr.engine.step.Step;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 
 import picocli.CommandLine.Command;

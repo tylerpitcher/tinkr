@@ -13,27 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tylerpitcher.tinkr.engine.spi;
-
-import java.util.List;
+package com.tylerpitcher.tinkr.engine.step;
 
 /**
- * Defines a step that depends on other steps completing before it can run.
+ * Provides the options type associated with a Tinkr component.
  *
- * <p>Implementations declare their dependencies by providing the classes
- * of the steps that must successfully complete before this step runs.</p>
+ * <p>Allows the framework to determine the expected options type at runtime,
+ * enabling type-aware configuration and execution.</p>
  *
- * @param <T> the type of options required to run the step
- * @see Step
+ * @param <T> the type of options provided by the implementing component
  */
-public interface DependentStep<T> extends Step<T> {
+public interface OptionsTypeProvider<T> {
 
     /**
-     * Returns the steps that must successfully complete before this step
-     * can run.
+     * Returns the class representing the options type.
      *
-     * @return the classes of the dependent step's prerequisites
+     * @return the options class
      */
-    List<Class<? extends Step<?>>> dependencies();
+    Class<T> optionsType();
 
 }

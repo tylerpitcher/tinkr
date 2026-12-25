@@ -16,8 +16,8 @@
 package com.tylerpitcher.tinkr.step;
 
 import com.tylerpitcher.tinkr.engine.tool.ProjectTool;
-import com.tylerpitcher.tinkr.engine.spi.Step;
-import com.tylerpitcher.tinkr.engine.spi.StepProvider;
+import com.tylerpitcher.tinkr.engine.step.Step;
+import com.tylerpitcher.tinkr.engine.step.StepProvider;
 
 import java.util.HashMap;
 import java.util.Map;

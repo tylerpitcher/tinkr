@@ -18,7 +18,7 @@ package com.tylerpitcher.tinkr.cli.run;
 import com.tylerpitcher.tinkr.cli.TinkrCliVersionProvider;
 import com.tylerpitcher.tinkr.cli.run.build.BuildCommand;
 import com.tylerpitcher.tinkr.cli.run.version.VersionCommand;
-import com.tylerpitcher.tinkr.engine.spi.StepRegistry;
+import com.tylerpitcher.tinkr.engine.step.StepRegistry;
 import com.tylerpitcher.tinkr.step.CatalogRegistries;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;

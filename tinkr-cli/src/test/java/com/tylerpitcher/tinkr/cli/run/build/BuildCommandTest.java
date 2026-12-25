@@ -16,7 +16,7 @@
 package com.tylerpitcher.tinkr.cli.run.build;
 
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
-import com.tylerpitcher.tinkr.engine.StepRunner;
+import com.tylerpitcher.tinkr.engine.step.StepRunner;
 import com.tylerpitcher.tinkr.step.build.BuildStep;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
