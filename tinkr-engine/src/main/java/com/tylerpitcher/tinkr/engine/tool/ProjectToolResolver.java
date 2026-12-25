@@ -74,7 +74,7 @@ public final class ProjectToolResolver {
             return false;
         }
 
-        LOG.log(Level.FINEST, "Checking for " + tool);
+        LOG.log(Level.FINE, "Checking for " + tool);
         return Files.isRegularFile(dir.resolve(marker));
     }
 }

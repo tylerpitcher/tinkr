@@ -52,6 +52,7 @@ public class TinkrCli implements Runnable {
     }
 
     static void main(String[] args) {
+        LoggingConfiguration.configure();
         CommandLine commandLine = new CommandLine(new TinkrCli());
         int code = commandLine.execute(args);
         System.exit(code);
