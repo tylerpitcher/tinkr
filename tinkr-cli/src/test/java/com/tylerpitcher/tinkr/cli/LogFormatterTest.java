@@ -18,6 +18,8 @@ package com.tylerpitcher.tinkr.cli;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 
@@ -38,7 +40,11 @@ class LogFormatterTest {
 
         String formatted = formatter.format(record);
 
-        assertTrue(formatted.contains("16:10:34"));
+        String expectedTime = DateTimeFormatter.ofPattern("HH:mm:ss")
+                .withZone(ZoneId.systemDefault())
+                .format(record.getInstant());
+
+        assertTrue(formatted.contains(expectedTime));
         assertTrue(formatted.contains("INFO "));
         assertTrue(formatted.contains("Building project"));
     }
