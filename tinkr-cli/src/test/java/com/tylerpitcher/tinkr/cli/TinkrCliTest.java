@@ -20,6 +20,8 @@ import picocli.CommandLine;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,10 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class TinkrCliTest {
 
     @Test
-    void executeShouldReturnZeroWhenNoArgumentsAreProvided() {
-        CommandLine commandLine = new CommandLine(new TinkrCli());
-
-        int exitCode = commandLine.execute();
+    void invokeCLIShouldReturnZero() {
+        int exitCode = TinkrCli.invokeCLI(new String[]{});
 
         assertEquals(0, exitCode);
     }
@@ -51,5 +51,19 @@ class TinkrCliTest {
         assertTrue(output.toString().contains("Usage: tinkr"));
         assertTrue(output.toString().contains("--help"));
         assertTrue(output.toString().contains("--version"));
+    }
+
+    @Test
+    void configureLoggingShouldSetInfoLevelWhenDebugIsFalse() {
+        TinkrCli.configureLogging(new String[]{});
+
+        assertEquals(Level.INFO, Logger.getLogger("").getLevel());
+    }
+
+    @Test
+    void configureLoggingShouldSetFineLevelWhenDebugIsTrue() {
+        TinkrCli.configureLogging(new String[]{"--debug"});
+
+        assertEquals(Level.FINE, Logger.getLogger("").getLevel());
     }
 }

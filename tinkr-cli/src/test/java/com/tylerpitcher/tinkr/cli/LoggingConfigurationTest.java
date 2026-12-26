@@ -80,4 +80,11 @@ class LoggingConfigurationTest {
 
         assertInstanceOf(LogFormatter.class, handler.getFormatter());
     }
+
+    @Test
+    void setDebugLevelShouldSetRootLoggerLevelToFine() {
+        LoggingConfiguration.setDebugLevel();
+
+        assertEquals(Level.FINE, rootLogger.getLevel());
+    }
 }

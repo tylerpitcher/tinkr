@@ -18,7 +18,9 @@ package com.tylerpitcher.tinkr.cli;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
+import java.util.Arrays;
 import java.util.logging.Logger;
 
 /**
@@ -40,6 +42,12 @@ public class TinkrCli implements Runnable {
 
     private static final Logger LOG = Logger.getLogger(TinkrCli.class.getName());
 
+    @Option(
+            names = "--debug",
+            description = "Enable debug mode."
+    )
+    private boolean debug;
+
     /**
      * Creates the Tinkr CLI entry point.
      */
@@ -52,9 +60,22 @@ public class TinkrCli implements Runnable {
     }
 
     static void main(String[] args) {
+        configureLogging(args);
+        System.exit(invokeCLI(args));
+    }
+
+    static void configureLogging(String[] args) {
         LoggingConfiguration.configure();
+
+        boolean debug = Arrays.asList(args).contains("--debug");
+        if (debug) {
+            LOG.info("Debug mode enabled");
+            LoggingConfiguration.setDebugLevel();
+        }
+    }
+
+    static int invokeCLI(String[] args) {
         CommandLine commandLine = new CommandLine(new TinkrCli());
-        int code = commandLine.execute(args);
-        System.exit(code);
+        return commandLine.execute(args);
     }
 }

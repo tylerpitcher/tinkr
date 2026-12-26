@@ -29,18 +29,22 @@ import java.util.logging.Logger;
  */
 final class LoggingConfiguration {
 
-    static void configure() {
-        Logger rootLogger = Logger.getLogger("");
+    private static final Logger ROOT_LOGGER = Logger.getLogger("");
 
-        for (Handler handler : rootLogger.getHandlers()) {
-            rootLogger.removeHandler(handler);
+    static void configure() {
+        for (Handler handler : ROOT_LOGGER.getHandlers()) {
+            ROOT_LOGGER.removeHandler(handler);
         }
 
         ConsoleHandler handler = new ConsoleHandler();
         handler.setLevel(Level.ALL);
         handler.setFormatter(new LogFormatter());
 
-        rootLogger.addHandler(handler);
-        rootLogger.setLevel(Level.INFO);
+        ROOT_LOGGER.addHandler(handler);
+        ROOT_LOGGER.setLevel(Level.INFO);
+    }
+
+    static void setDebugLevel() {
+        ROOT_LOGGER.setLevel(Level.FINE);
     }
 }
