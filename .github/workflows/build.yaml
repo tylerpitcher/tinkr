@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
 
     container:
-      image: ghcr.io/tylerpitcher/tinkr-builder:0.1.0@sha256:0ec74c5ad68b14f2d7a0b3b9fb15900ff1df9f2efa7da6f143581090d2f47012
+      image: ghcr.io/tylerpitcher/tinkr-builder-graalvm-jdk25:0.1.0@sha256:7ed31dbd2e2807957f4104d8bf36c5b435ff05c030563187fd29e24c0f41b496
 
     env:
       GITHUB_ACTOR: ${{ github.actor }}
@@ -34,8 +34,8 @@ jobs:
 
       - name: Version project
         run: |
-          tinkr run version -t=maven -v="${PROJECT_VERSION#v}"
+          tinkr-cli run version -t=maven -v="${PROJECT_VERSION#v}"
 
       - name: Build project
         run: |
-          tinkr run build -t=maven -p=native
+          tinkr-cli run build -t=maven -p=native
