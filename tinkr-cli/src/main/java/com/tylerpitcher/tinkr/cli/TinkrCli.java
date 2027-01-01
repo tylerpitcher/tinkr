@@ -16,12 +16,13 @@
 package com.tylerpitcher.tinkr.cli;
 
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 import java.util.Arrays;
-import java.util.logging.Logger;
 
 /**
  * Command-line entry point for the Tinkr automation framework.
@@ -40,7 +41,7 @@ import java.util.logging.Logger;
 )
 public class TinkrCli implements Runnable {
 
-    private static final Logger LOG = Logger.getLogger(TinkrCli.class.getName());
+    private static final Logger LOG = LoggerFactory.getLogger(TinkrCli.class);
 
     @Option(
             names = "--debug",

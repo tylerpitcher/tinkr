@@ -1,0 +1,22 @@
+{
+  "reflection": [
+    {
+      "type": "ch.qos.logback.classic.BasicConfigurator",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "ch.qos.logback.classic.util.DefaultJoranConfigurator",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true
+    }
+  ],
+  "resources": [
+    {
+      "glob": "logback.xml"
+    },
+    {
+      "glob": "logback-test.xml"
+    }
+  ]
+}
