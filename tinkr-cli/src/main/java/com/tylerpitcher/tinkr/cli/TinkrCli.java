@@ -15,6 +15,8 @@
  */
 package com.tylerpitcher.tinkr.cli;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.LoggerContext;
 import com.tylerpitcher.tinkr.cli.run.RunCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,12 +68,11 @@ public class TinkrCli implements Runnable {
     }
 
     static void configureLogging(String[] args) {
-        LoggingConfiguration.configure();
-
         boolean debug = Arrays.asList(args).contains("--debug");
         if (debug) {
-            LOG.info("Debug mode enabled");
-            LoggingConfiguration.setDebugLevel();
+            LoggerContext ctx = (LoggerContext) LoggerFactory.getILoggerFactory();
+            ctx.getLogger(Logger.ROOT_LOGGER_NAME).setLevel(Level.DEBUG);
+            LOG.debug("Debug mode enabled");
         }
     }
 

@@ -16,15 +16,16 @@
 package com.tylerpitcher.tinkr.cli;
 
 import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * Unit tests for {@link TinkrCli}.
@@ -54,16 +55,23 @@ class TinkrCliTest {
     }
 
     @Test
-    void configureLoggingShouldSetInfoLevelWhenDebugIsFalse() {
+    void configureLoggingShouldDefaultToInfo() {
         TinkrCli.configureLogging(new String[]{});
 
-        assertEquals(Level.INFO, Logger.getLogger("").getLevel());
+        Logger logger = LoggerFactory.getILoggerFactory()
+                .getLogger(Logger.ROOT_LOGGER_NAME);
+
+        assertTrue(logger.isInfoEnabled());
+        assertFalse(logger.isDebugEnabled());
     }
 
     @Test
-    void configureLoggingShouldSetFineLevelWhenDebugIsTrue() {
+    void configureLoggingShouldSetDebugLevelWhenDebugIsTrue() {
         TinkrCli.configureLogging(new String[]{"--debug"});
 
-        assertEquals(Level.FINE, Logger.getLogger("").getLevel());
+        Logger logger = LoggerFactory.getILoggerFactory()
+                .getLogger(Logger.ROOT_LOGGER_NAME);
+
+        assertTrue(logger.isDebugEnabled());
     }
 }
